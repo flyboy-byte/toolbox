@@ -11,6 +11,9 @@ scaffolding in a project that hasn't asked for it.
 
 - Arch Linux (zen kernel), zsh. Everything lives under `~/projects/`, which is a plain directory —
   not a repo. Each subdirectory is its own project, most with their own git repo and `CLAUDE.md`.
+- Try not to add side folders to `~/projects/` for a project's extra files (a `<project>-recordings/`, test data,
+  notes, exports). Those usually fit inside the project's own folder, kept out of git if need be; throwaway files go
+  in the session scratchpad. A preference, not a hard rule.
 - Sessions are often driven remotely from a phone (that's what `afk-host` is for), so work should
   stay legible in files rather than only in the transcript.
 - Disk space, "what's eating my storage", home-folder cleanup or package bloat: use the `pkgfilter`
