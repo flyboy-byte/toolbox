@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Claude%20Code-7%20skills-d97757" alt="7 Claude Code skills">
+  <img src="https://img.shields.io/badge/Claude%20Code-8%20skills-d97757" alt="8 Claude Code skills">
   <img src="https://img.shields.io/badge/desktop-Arch%20%2B%20niri-1793d1" alt="Arch + niri">
   <img src="https://img.shields.io/badge/scripts-Python%203-3776ab" alt="Python 3">
   <img src="https://img.shields.io/badge/license-MIT-informational" alt="MIT">
@@ -39,6 +39,7 @@ task calls for them. Each one is self-contained, with a README for people.
 | [**readme**](skills/readme/) | Writes or overhauls a README so a skimmer gets it in 30 seconds, then checks the page as GitHub actually renders it in a browser: dropped alerts, broken images, code that scrolls off a phone. | This repo's README |
 | [**ase-study**](https://github.com/flyboy-byte/asep-study/tree/main/workflow/skills/ase-study) | Builds automotive (ASE / ASEP) study material from your notes and public course material: finding sources, checking coverage, practice questions, exam guides. Lives in its own repo. | [asep-study](https://github.com/flyboy-byte/asep-study) |
 | [**pkgfilter**](skills/pkgfilter/) | Finds what's eating your disk and which Arch packages are bloat, explains how safe each big folder is to clear, and leaves the deleting to you. Remembers what you said to keep. | My own Arch laptop |
+| [**youtube-context**](skills/youtube-context/) | Turns a YouTube video into a timestamped transcript with chapters that Claude can read and cite, or searches YouTube for videos on a topic. Captions only, no API key, nothing but `yt-dlp` needed. | Tried on a few videos, 2026-12-02 |
 
 <table>
   <tr>
