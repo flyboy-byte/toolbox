@@ -93,6 +93,11 @@ These repos are written so a cold session can pick up mid-thread. What that look
   report each one, noting open questions and the default I picked in the state doc. Stop for money,
   deleting things, overwriting his edits, or publishing.
 
+## Compact instructions
+
+Keep: what a fix taught us (how the parts fit, `file:line`, what's fragile), decisions and why, what was tried and failed,
+what's still unverified, and the next step. Drop: raw command output and file contents that can be reopened.
+
 ## How iteration is structured
 
 The planning approach here has a specific shape, and it's the part worth matching:
