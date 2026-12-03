@@ -23,7 +23,7 @@ scaffolding in a project that hasn't asked for it.
 - Circuit boards, PCBs, KiCad, schematics, Gerbers/BOM/CPL, ordering from JLCPCB, or a folder holding a board
   project: load the `pcb-design` skill (`~/.claude/skills/pcb-design`; source repo `flyboy-byte/toolbox`,
   folder `skills/pcb-design/`). In a folder with no `STATE.md` yet, run its "Scaffold the project first" steps; in a
-  scaffolded one, read `STATE.md` first. KiCad 10.0.7 is installed (`kicad-cli`, 2026-10-22). Owner answers for it:
+  scaffolded one, read `STATE.md` first. KiCad 10.0.8 is installed (`kicad-cli`, 2026-12-02). Owner answers for it:
   `~/.config/pcb-design/owner.md`.
 
 ## This file is published
@@ -128,6 +128,10 @@ not gaps — check the project's own docs before adding anything in these direct
   IoT system unless explicitly asked."
 
 ## Workspace map
+
+Checked 2026-12-02: the table is partial (newer projects are missing; `ls ~/projects` is the truth). Not checked out on this
+laptop now: `afk-host`, `farmsync`, `fdroiddata`, `fdroidreview`, `jesse-project`, `makecom`, `parentclaude`, `playbat`,
+`trans`. Their rows, and examples elsewhere in this file that point into them, are kept as history.
 
 | Project | What it is | Stack |
 | --- | --- | --- |
