@@ -40,6 +40,7 @@ task calls for them. Each one is self-contained, with a README for people.
 | [**ase-study**](https://github.com/flyboy-byte/asep-study/tree/main/workflow/skills/ase-study) | Builds automotive (ASE / ASEP) study material from your notes and public course material: finding sources, checking coverage, practice questions, exam guides. Lives in its own repo. | [asep-study](https://github.com/flyboy-byte/asep-study) |
 | [**pkgfilter**](skills/pkgfilter/) | Finds what's eating your disk and which Arch packages are bloat, explains how safe each big folder is to clear, and leaves the deleting to you. Remembers what you said to keep. | My own Arch laptop |
 | [**youtube-context**](skills/youtube-context/) | Turns a YouTube video into a timestamped transcript with chapters that Claude can read and cite, or searches YouTube for videos on a topic. Captions only, no API key, nothing but `yt-dlp` needed. | Tried on a few videos, 2026-12-02 |
+| [**deliberative-review**](skills/deliberative-review/) | Independent reasoning between AI agents with the owner relaying: one builds, another challenges its direction. Keeps who-said-what straight (owner decisions vs leanings vs a peer's proposal), treats a pasted review as input, never as permission, and stops when the exchange stops producing anything new. Works through a plain chat as the reviewer. | A Fencecraft pulse-board discussion, ChatGPT and Claude, 2026-12-08 |
 
 <table>
   <tr>
