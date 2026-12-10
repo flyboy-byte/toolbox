@@ -1,7 +1,7 @@
 # pcb-design bench
 
 Regression cases for changes to `skills/pcb-design`. A change enters the skill only with a recorded result here.
-Design and reasoning: the project's pipeline doc (kept with the change PRs).
+Design and reasoning: [PIPELINE.md](PIPELINE.md).
 
 - `cases/<id>/input.md` is all a reviewer sees. `answer.md` is for the grader only (kind, source, PASS/FAIL rubric,
   `heldout: YES` means the case is not shown to whoever proposes a change that it would judge).
