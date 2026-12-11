@@ -8,7 +8,7 @@ R-21 FIRE is a 3.3 V logic output from the MCU, high for 2 ms when asserted.
 ```
 FIRE      : U1.PB4, C20.1
 BASE5     : C20.2, R40.1, Q5.B
-GND       : R40.2, Q5.C?  (see VBAT)
+GND       : R40.2, C21.2
 VBAT      : Q5.C, C21.1
 DRV       : Q5.E, R41.1 ... R49.1, R50.1, R51.1   (R41-R49 to opto LED anodes, R50/R51 to SCR gates)
 ```

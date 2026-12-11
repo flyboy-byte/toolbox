@@ -1,6 +1,6 @@
 # Pipeline for improving the pcb-design skill without adding mistakes (DESIGN, for approval)
 
-Status: PROPOSED (Claude, 2026-12-10). Nothing built, the skill is untouched. Animal use is not a gate here.
+Status: PROPOSED (Claude, 2026-12-10); bench built and merged into toolbox as `bench/pcb-design/` (PR #1, 2026-12-10); the skill is untouched. Sections below were written in a cloud session before that: its environment notes (KiCad v7, propose_skills cards, `hardware/skill-bench/`) are history. Animal use is not a gate here.
 
 ## Goal and the one rule
 Make the skill substantially better at catching and preventing design defects, and never let a change in that adds a new way to be wrong.
@@ -66,7 +66,7 @@ These come straight from the pulse-board findings and are the highest-value earl
 - Needs KiCad for layout-stage cases; this environment has v7 only, so layout cases are stored as extracted facts (net lists, clearances, DRC output), not live boards. Your KiCad 10 sessions can add real board cases.
 - Agent runs cost tokens; the plan keeps it to a small bench, not a large one.
 
-## Decisions I need from you (all small)
+## Decisions asked at the time (answered: the bench lives in toolbox `bench/pcb-design/`; the skill was read from toolbox)
 - OK to put the bench in the repo under `hardware/skill-bench/`?
 - Send the SKILL.md, or tell me if it lives somewhere I should look.
 
