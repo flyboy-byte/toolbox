@@ -1,6 +1,8 @@
 # Fab files — revision <letter>
 
-Ordered <YYYY-MM-DD> from <fab>, order number <number>. These are the exact uploaded files.
+Released <YYYY-MM-DD> at commit <sha>. Not ordered yet: re-releasing <letter> replaces this folder (`release.py`).
+<When ordered, replace the line above with: Ordered <YYYY-MM-DD> from <fab>, order number <number>. These are the
+exact uploaded files. From then on the letter is used for good.>
 
 | File | What |
 | --- | --- |

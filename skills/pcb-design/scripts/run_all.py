@@ -40,11 +40,14 @@ def main():
             continue
         r = subprocess.run(c['cmd'], capture_output=True, text=True, env=env)
         lines = [l for l in (r.stdout + r.stderr).splitlines() if l.strip() and ': Debug: ' not in l]
-        results.append({'name': c['name'], 'status': 'pass' if r.returncode == 0 else 'skipped' if r.returncode == 77 else 'fail',
+        said_fail = bool(lines) and bool(re.match(r'FAIL\b', lines[-1].lstrip()))   # a script that prints FAIL and exits 0 still fails; 'Failures: 0' doesn't
+        results.append({'name': c['name'], 'status': 'fail' if said_fail else 'pass' if r.returncode == 0 else 'skipped' if r.returncode == 77 else 'fail',
                         'summary': lines[-1] if lines else f'exit {r.returncode}', 'files': files})
         if c.get('advisory'):
             results[-1]['advisory'] = c['advisory']   # shown, never blocks release.py
-    run = {'date': today, 'git_head': head(), 'results': results}
+    # the runner, its config and the shared DRC/ERC wrapper are part of the evidence too: a changed runner makes old results stale
+    runner = {f: sha(f) for f in ('checks/run_all.py', 'checks/checks.json', 'checks/kicad_check.py') if os.path.exists(f)}
+    run = {'date': today, 'git_head': head(), 'runner': runner, 'results': results}
     json.dump(run, open(os.path.join(report, 'last_run.json') if report else 'checks/last_run.json', 'w'), indent=1)
     rows = ['| Check | Result | Summary | Date | Files (sha256/12) |', '| --- | --- | --- | --- | --- |']
     for x in results:

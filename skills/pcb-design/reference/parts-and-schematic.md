@@ -52,7 +52,11 @@ Choosing parts:
   screw block was 5.56 mm wide per 2-pole block, so eleven didn't fit the
   row; a different maker's block was exactly 5.08. Measure the STEP, don't
   trust the listing.
-- Recheck stock on order day. Modems, SIM sockets and supervisors run thin.
+- Recheck stock on order day, live, not from a search snapshot: every stock figure carries the date it was read,
+  and one more than a few days old is re-read before release. A charger picked from a 12-day-old snapshot had 3
+  left `[reported: HV pulse board, 2026-12-08]`. Modems, SIM sockets and supervisors run thin.
+- When easyeda.com refuses requests (403), the pcbparts MCP server's `jlc_get_pinout(footprint=true)` gives the same
+  EasyEDA pads and pin names `[reported: HV pulse board, 2026-12-09]`.
 - Look for hidden mechanical features: locating pegs on battery holders
   (one common 18650 holder has three, ~3.5 mm long), pegs under modules.
   JLC's standard service doesn't drill partial-depth holes.
@@ -82,9 +86,37 @@ reaches the stop time and no abort message appears. Let the circuit settle befor
 that is still moving gives the wrong overshoot (28 % reported where the settled figure was 22 %). When a vendor model
 can't solve its operating point through a supply resistor, start with `uic` and the supply capacitor charged (`.ic`).
 
-## Budget every part on a clamped rail `[reported: wideband carrier, 2026-10-25]`
+## A sim proves only the stage it models `[reported: HV pulse board, 2026-12-08/09]`
 
-Parts between a TVS-protected rail and a clamp (a series resistor into a zener, say) see the TVS's **clamping**
+- **A stage driven from an ideal source says nothing about what drives it.** A trigger sim drove nine opto LEDs from
+  ideal 5 V sources and fired the SCRs on gate voltage with no gate junction; the real driver (an emitter follower fed
+  through 10 nF) decayed in about 100 us and sagged to ~10 mA per LED against 12.5 mA for 100 us needed at -40 C.
+  Model the real driver and the load's junction, at the cold, low-supply corner, part by part against the datasheet
+  curves (temperature and pulse width).
+- **Every rail a sim takes as a constant gets its loaded minimum derived from the netlist** and compared with the
+  minimum of every part it feeds (supply minimum, a reference's bias current through its feed resistor, gate current
+  and hold time). Write the working. The case behind this: a sim held an arming rail at an assumed constant, and the
+  real rail (a diode charge pump off a logic pin) came out at well under half of it, below the minimum supply of the
+  comparator it fed. For a pump from a square wave with no DC rail under it, out is about swing - 2 Vf - I_load /
+  (f x C_fly); stacked on a DC rail it is about rail + swing - 2 Vf - droop. Read which one it is from the netlist
+  before estimating: reviewers who assumed the stacked form missed the defect.
+- **Fix the model, then the design.** Replace the ideal with a fit to the real stage (a Thevenin fit to a part-level
+  deck, checked at three or four loads), and build the sim's dividers from the generator's exact values: a sense
+  divider 0.4 % off the board's moved a charge stop past where the rail tops out, and the sim failed as "never fires".
+- **Trace each high-current loop pad to pad** in the generated netlist against the sim's netlist before layout.
+  Connectivity checks and ERC passed on a netlist where a 0 Ohm link carried the return current around the sense
+  shunt, so the "pulse delivered" sense would always read zero; the sim had it wired right.
+
+## Budget every part's stress
+
+For every part ask what it carries in each state (current, power, energy, dv/dt), not only what it blocks. A reverse
+clamp across a discharge store, chosen because "the store can't go negative" and checked for voltage only, carried
+the whole freewheel current: 262 A peak, and the full store energy with an open load `[reported: HV pulse board, 2026-12-09]`. `checks/stress.py` holds
+one row per part with each stress in a normal and a fault state against its rating, with the working written beside
+it, and fails any fitted part that has no row. Probe every part's current in the sim, not only the nodes the design
+is about.
+
+On a clamped rail `[reported: wideband carrier, 2026-10-25]`: Parts between a TVS-protected rail and a clamp (a series resistor into a zener, say) see the TVS's **clamping**
 voltage for the whole surge, not the nominal rail: for an automotive load dump that is tens of volts for about
 400 ms, long enough to treat as steady. A 1k 1206 into an 18 V zener behind an SMCJ24CA (38.9 V clamp) takes
 (38.9 - 17.1)^2 / 1k = 0.48 W, which is 190 % of a general-purpose 250 mW part. A pulse-proof resistor in the same footprint
@@ -99,5 +131,7 @@ value in a comment, plus a netlist self-check. Keep pad mapping in one
 place (`padmaps.py`: footprints, pin-name-to-pad maps, fixed positions,
 keep-outs, net classes, silkscreen, locked pre-routes). Diodes and LEDs
 carry their direction in the value ("A>K" = pin 1 anode). Never hand-edit
-generated KiCad files.
+generated KiCad files. After a scripted edit to a generator (sed, string replace),
+parse it (`python3 -c "import ast; ast.parse(open('gen.py').read())"`) and keep comments on their own line: an
+inline comment pasted into a line that continued swallowed parts three times in one session `[reported: HV pulse board, 2026-12-10]`.
 

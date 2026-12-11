@@ -133,6 +133,27 @@ Facts learned the hard way:
   fewer copies if it recurs.
 
 
+## Net classes and custom DRC rules (KiCad 10) `[reported: HV pulse board, 2026-12-09/10]`
+
+- Net classes set from Python live in the `.kicad_pro`, not the `.kicad_pcb`: `kicad-cli` DRC saw none until the
+  generator wrote the project file. List the `.kicad_pro` and `.kicad_dru` in the DRC check's `files`.
+- KiCad 10 names a net's class `HV,Default`, so `A.NetClass == 'HV'` never matches and `A.NetClass == 'Default'`
+  matches every net (an "LV" rule then overrode the HV ones). Use `A.hasNetclass('HV')`, and write "low voltage" as
+  none of the named classes. `intersectsCourtyard('Q4')` exempts any copper crossing that courtyard, not only Q4's:
+  add a net condition. DRC was clean in every one of these cases.
+- **Prove every custom rule fires** with `checks/rules_fire.py`: one deliberate violation per rule in a copy of the
+  board. Put test copper on a stretch with no other copper; copper that touches another net (and a via, which KiCad
+  gives the net of what it lands on) takes that net, and the case tests nothing. The script checks the net after
+  saving.
+- Run DRC with `--all-track-errors` (otherwise only the first error on each track is reported, and which one varies
+  between runs) and `--refill-zones` (a stale fill can hide a gap); `kicad_check.py` does both.
+- `finish_routes.CLEAR_BY_NET` gives high-voltage nets their class gap; the finisher's one clearance threaded an LV
+  track 0.6 mm from a 330 V pad.
+- Any clean-up that deletes copper (pruning what DRC calls dangling) checks the unconnected count after itself and
+  undoes a pass that raises it: a third prune pass ate five pieces of a real route.
+- A GND pin can be routed to a pour island with no via and still be cut off; DRC calls the island unconnected. List
+  each pour island with no via and what touches it.
+
 ## 3D and mechanical checks
 
 - Use real maker or EasyEDA STEP models for every user-handled and tall

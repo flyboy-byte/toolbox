@@ -14,7 +14,10 @@ Numbers and tool details here are `[reported]` by the skill's author from their 
   them onto yours, and flag any big origin offset. Pad *numbers* are not
   safe: on one board EasyEDA numbered an SS54's anode 1 where KiCad
   numbered the cathode 1, so pairing by number would have placed it
-  reversed. Measure the origin offset on the leads only, not a big
+  reversed. Pin names made only of symbols (`+`, `-`) vanish when a matcher strips non-alphanumerics, and
+  pairing quietly falls back to pad numbers: an LED was turned 180°. Clones can number the same lands the other way
+  (a GH-compatible header put pin 1 where JST's has pin 6). On any part swap, diff the rotation table before and
+  after and explain every change `[reported: HV pulse board, 2026-12-09]`. Measure the origin offset on the leads only, not a big
   tab (a TO-252 tab skewed it), and write it as a CPL position shift.
   Zero table errors before ordering. The EasyEDA component JSON
   (`easyeda.com/api/products/<LCSC>/components`) answered a plain
@@ -31,6 +34,8 @@ Numbers and tool details here are `[reported]` by the skill's author from their 
   *warnings* too (`hole_to_hole`, `silk_over_copper`, edge clearance):
   KiCad files some of them as warnings, and an errors-only gate hid two
   overlapping vias on one board for about fifteen revisions.
+- **Make the fab zip byte-stable** (strip KiCad's date lines, fixed zip timestamps) so its hash matches a rerun;
+  `release.py` compares hashes `[reported: HV pulse board, 2026-12-09]`.
 - **Take the BOM from the board, not an old export.** A forked project's
   checked-in BOM/CPL can lag its own board (one upstream export named a
   TVS and a Schottky the board had since replaced). Regenerate from the
@@ -49,6 +54,10 @@ Numbers and tool details here are `[reported]` by the skill's author from their 
 ## The audit loop (before every order)
 
 **Audit, fix, re-audit, repeat until no BLOCKER or BUG is left.**
+
+A verdict covers one commit. Write it as "ORDER at <sha>", and treat it as void after any copper or value change:
+two review rounds said ORDER for a commit that six later copper commits had moved past `[reported: HV pulse board, 2026-12-10]`.
+`release.py` enforces this for the round in `AUDIT.md`; say it in every prose verdict too.
 
 1. Write an audit hand-off: what the board is, the exact commit and files,
    what changed since the last audit, a prioritized check list (new

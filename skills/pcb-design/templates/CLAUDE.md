@@ -19,7 +19,7 @@ The procedure lives in that skill; this file only says where the state lives.
 ## Rules for this project
 - Facts about a built board come only from `fab/<rev>/` (the files that were ordered) or the board
   itself. Name the file in every claim. Drafts and `archive/` are never evidence.
-- Revision letters are never reused; used letters are listed in `STATE.md`.
+- A revision letter is used once it is ORDERED and never reused after that; used letters are listed in `STATE.md`.
 - Every number names its source (`parts_research.md`, a datasheet URL, a measured STEP, or
   "scaled" / "inferred").
 - KiCad files are generated from code. The owner may open and edit them in KiCad; before regenerating run

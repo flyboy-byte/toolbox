@@ -78,4 +78,9 @@ A laptop is fine; routing is just slower (see "no-big-machine fallback" in `SKIL
   author's own report from real boards. They have not been verified here.
 - JLC / LCSC / EasyEDA endpoints, Freerouting 2.0.1 behaviour and JLC pricing were not re-checked as of 2026-10-22
   and change over time.
+- 2026-12-10: lessons from a high-voltage pulse board (KiCad 10) folded in, tagged `[reported: HV pulse board, ...]`:
+  hardened `release.py` (a letter is used once ordered), `run_all.py`, `kicad_check.py`, `audit_pack.py`,
+  `finish_routes.py`; new `rules_fire.py` and `stress.py`; a `kicadtext.py` fix for KiCad 10's tab indents; rules on
+  idealised sims, loaded rail minimums, current loops, KiCad 10 net classes, rotation traps and stale verdicts.
+  Tested: script fixtures and a real KiCad 10 board; bench result in `bench/pcb-design/results/2026-12-10-lessons-port.md`.
 - Not for one-offs where a breakout board or perfboard does the job, or for designs outside the KiCad + JLCPCB path.

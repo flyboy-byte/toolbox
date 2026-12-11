@@ -8,7 +8,7 @@ Writes audit/REV-DATE/ with PROMPT.md (paste this first), the hand-off from AUDI
 bring-up tests), pinmap.csv, the last check results, renders/REV/*, and the given files, all read-only, plus INDEX.md
 (each pack file and where it came from). If review/PROMPT.md exists it replaces the built-in prompt ({rev}, {head}).
 Bring the reviewer's findings back into AUDIT.md as a new round naming the auditor and this commit."""
-import datetime, glob, os, re, shutil, stat, subprocess, sys
+import json, datetime, glob, os, re, shutil, stat, subprocess, sys
 
 PROMPT = """# Independent PCB audit: {rev} at commit {head}
 
@@ -36,11 +36,16 @@ def main(rev, files):
     os.makedirs(dst, exist_ok=True)
     for f in os.listdir(dst):  # rebuilding the same day: make the old copies writable again
         os.chmod(os.path.join(dst, f), stat.S_IRUSR | stat.S_IWUSR)
-    prompt = open('review/PROMPT.md').read() if os.path.exists('review/PROMPT.md') else PROMPT
+    pf = os.environ.get('AUDIT_PROMPT', 'review/PROMPT.md')   # AUDIT_PROMPT / AUDIT_HANDOFF: another prompt or brief (a second review series with its own brief)
+    prompt = open(pf).read() if os.path.exists(pf) else PROMPT
     open(os.path.join(dst, 'PROMPT.md'), 'w').write(prompt.replace('{rev}', rev).replace('{head}', head))
-    audit = open('AUDIT.md').read() if os.path.exists('AUDIT.md') else ''
-    m = re.search(r'## Hand-off.*?(?=\n## )', audit, re.S)
-    open(os.path.join(dst, 'HANDOFF.md'), 'w').write((m.group(0) if m else '## Hand-off\n(missing in AUDIT.md: fill it first)') + '\n')
+    m = None
+    if os.environ.get('AUDIT_HANDOFF'):
+        open(os.path.join(dst, 'HANDOFF.md'), 'w').write(open(os.environ['AUDIT_HANDOFF']).read())
+    else:
+        audit = open('AUDIT.md').read() if os.path.exists('AUDIT.md') else ''
+        m = re.search(r'## Hand-off.*?(?=\n## )', audit, re.S)
+        open(os.path.join(dst, 'HANDOFF.md'), 'w').write((m.group(0) if m else '## Hand-off\n(missing in AUDIT.md: fill it first)') + '\n')
     picked = ['REQUIREMENTS.md', 'pinmap.csv', 'checks/last_run.json'] + sorted(glob.glob(f'renders/{rev}/*')) + files
     missing, names = [], {}
     for f in picked:
@@ -55,6 +60,15 @@ def main(rev, files):
             missing.append(src)
     idx = [f'# Pack index: {rev} at commit {head}', '', '| Pack file | Copied from (repo path, relative to work/) |', '| --- | --- |',
            '| PROMPT.md | the reviewer prompt |', '| HANDOFF.md | the "Hand-off" section of AUDIT.md |']
+    try:   # say which commit the checks ran at, and what changed between it and the pack commit
+        ran = json.load(open('checks/last_run.json')).get('git_head', '')
+    except (OSError, ValueError):
+        ran = ''
+    if ran and not head.startswith(ran) and not ran.startswith(head):
+        diff = subprocess.run(['git', 'diff', '--name-only', ran, 'HEAD', '--', '.'], capture_output=True, text=True).stdout.split()
+        diff = [f for f in diff if '/audit/' not in f]
+        idx[1:1] = ['', f'The checks in last_run.json ran at {ran}; this pack is {head}. Changed between them (pack copies aside): '
+                    + (', '.join(f'`{f}`' for f in diff) if diff else 'nothing') + '.']
     idx += [f'| {n} | `{s}` |' for n, s in names.items()]
     open(os.path.join(dst, 'INDEX.md'), 'w').write('\n'.join(idx) + '\n')
     for f in os.listdir(dst):
@@ -63,7 +77,7 @@ def main(rev, files):
     print(f'audit pack: {dst}/ ({len(os.listdir(dst))} files, read-only). Paste PROMPT.md first, then attach the rest.')
     for f in missing:
         print(f'  not included (not found): {f}')
-    if not m or re.search(r'<[^>\n]+>', m.group(0)):
+    if not os.environ.get('AUDIT_HANDOFF') and (not m or re.search(r'<[^>\n]+>', m.group(0))):
         print('  WARNING: the hand-off in AUDIT.md still has <placeholders>; fill it before sending')
     return 0
 

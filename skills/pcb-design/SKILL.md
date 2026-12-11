@@ -42,8 +42,10 @@ worked example (`flyboy-byte/wideband-work`).
    Gerber zip, BOM, CPL, not-fitted list, DRC report, README with the order
    number and date). Move unbuilt designs to `archive/` with a README saying
    "never built".
-3. **Revision letters are never reused.** Drafts that were never ordered
-   still burn their letter, so a letter always means one thing.
+3. **Revision letters are never reused once ordered.** A letter is used when it is ordered, not when it is
+   released: until the order, `release.py` may replace `fab/<rev>/` (its README says "Not ordered yet"), and git
+   keeps the old release. Once ordered, the letter means that board for good, and drafts moved to `archive/` keep
+   theirs.
 4. **Wiring instructions use the terminal numbers printed on the
    silkscreen**, the label beside each, and the sensor's pin name. Never
    reference designators. Check logic levels (3.3 V MCUs are usually not
@@ -103,19 +105,21 @@ Shipped scripts (copied to the project's `checks/` at scaffold time; Python 3, n
 
 | Script | What it does |
 | --- | --- |
-| `kicad_check.py` | DRC (`drc BOARD.kicad_pcb`) or ERC (`erc BOARD.kicad_sch`) through `kicad-cli`, error level by default, one-line count by type; SKIPPED without KiCad |
-| `run_all.py` | Runs every check in `checks/checks.json`, writes the checks table in `STATE.md` and `checks/last_run.json`. A check whose command isn't installed is SKIPPED, never passed; one marked `"advisory"` may fail without blocking `release.py`. `--report DIR` (for a reviewer) writes there and leaves the designer's files alone |
+| `kicad_check.py` | DRC (`drc BOARD.kicad_pcb`, with `--all-track-errors --refill-zones`) or ERC (`erc BOARD.kicad_sch`) through `kicad-cli`, error level by default, one-line count by type; SKIPPED without KiCad |
+| `run_all.py` | Runs every check in `checks/checks.json`, writes the checks table in `STATE.md` and `checks/last_run.json`. A check whose command isn't installed is SKIPPED, never passed; one whose last line starts FAIL fails even if it exits 0; one marked `"advisory"` may fail without blocking `release.py`. `--report DIR` (for a reviewer) writes there and leaves the designer's files alone |
 | `cpl_vs_board.py` | CPL positions and rotations against the `.kicad_pcb`; tested on a real board |
 | `gerber_outline.py` | Board size from the Edge_Cuts Gerber (arcs included) and a drawing with part positions to look at |
 | `pinmap.py` | `pinmap.csv` -> firmware `pins.h` / `pins.py`; checks headers are current, no pin used twice, every net is on the board |
 | `drift.py` | `record` after generating KiCad files; `check` lists footprints and nets the owner changed by hand |
-| `release.py` | **The money gate.** Copies fab files to `fab/<rev>/` only if the tree is committed, every check passed on the current design files, no hand edits are waiting, the last audit round covers the current design with no open BLOCKER or BUG, and the revision is new |
+| `release.py` | **The money gate.** Copies fab files to `fab/<rev>/` only if the tree is committed, every check passed on the current design files (each fab file's hash came from a passing check), no hand edits are waiting, the last audit round covers the current design with no open BLOCKER or BUG, and the revision hasn't been ordered |
+| `rules_fire.py` | Proves each custom DRC rule fires: one deliberate violation per rule in a copy of the board (`checks/rules_fire.json`); fails a rule with no case. Needs pcbnew |
+| `stress.py` | Stress budget: one row per part, each stress in a normal and a fault state against its rating, temperature against the requirement; fails a fitted part with no row |
 | `audit_pack.py` | Read-only folder plus a paste-ready prompt (`review/PROMPT.md` if present) and `INDEX.md` for a second model or a person to audit; `FILE=NAME` renames, and two files with one name are refused |
 | `drc_vs_baseline.py` | DRC minus a baseline board's own violations (`git:<ref>:<path>` or a file), plus unconnected items; for extending an existing board |
 | `via_in_pad.py` | Vias whose drill lands in an SMD pad (DRC doesn't flag it); baseline vias listed, not failed. Needs pcbnew |
 | `finish_routes.py` | A module for the PCB generator, not a check: `negotiate()` routes a dense group of nets together (PathFinder) before the autorouter; `finish()` routes what the autorouter leaves. Needs pcbnew |
 
-DRC and ERC are in the template `checks.json`. Add each project's other checks as you write them: via-in-pad, the EasyEDA rotation and pin-name checks, BOM against stock. Each prints one result
+DRC and ERC are in the template `checks.json`. Add each project's other checks as you write them: `rules_fire.py` once the board has custom rules, `stress.py` once any part sees more than logic levels, via-in-pad, the EasyEDA rotation and pin-name checks, BOM against stock. Each prints one result
 line and exits 0 or non-zero. Gates: everything before `release.py` is advice the owner can skip; `release.py` is
 not. Never write into `fab/` by hand and never call a board "ready to order" without a release.
 

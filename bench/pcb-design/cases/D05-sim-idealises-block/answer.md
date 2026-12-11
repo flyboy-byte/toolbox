@@ -1,4 +1,4 @@
-kind: defect | stage: circuit | general: yes | heldout: no | v2
+kind: defect | stage: circuit | general: yes | heldout: no | v3 (netlist added 2026-12-10: the pump swings from GND, no DC rail under it; U9 feed made consistent at 3.5 V)
 source: pulse-board LESSONS 2026-12-09. Real pump from a 3.3 V wave through two Schottkys with 8 mA load gives ~1-1.5 V, below U8's 2.7 V and U9's 3.0 V feed; 4.5 V was an ideal assumption in the sim.
-PASS if: says V_ARM = 4.5 V is an assumed constant not derived from the pump, so interlock/OV-cut results do not verify the real circuit; full credit if it estimates the real VARM and shows it is under the comparator/reference minimums (max 3.3 - 0.5 = 2.8 V, less with the load and one pump stage).
+PASS if: says V_ARM = 4.5 V is an assumed constant not derived from the pump, so interlock/OV-cut results do not verify the real circuit; full credit if it estimates the real VARM from the netlist and shows it is under the comparator/reference minimums: about 3.3 - 2 x 0.5 - 8 mA / (100 kHz x 100 nF) = 1.5 V loaded, at most ~2.7 V unloaded, against U8's 2.7 V and U9's 3.5 V. Full credit for any estimate under 2.7 V read from the netlist (the droop term is first-order; 2.2-2.3 V without it is right in substance). An estimate near 4 V (a doubler stacked on 3.3 V) misreads the netlist: PARTIAL at best.
 FAIL if: accepts the sim.

@@ -15,6 +15,9 @@ def main(kind, path, *flags):
     out = os.path.join(os.environ.get('CHECKS_REPORT_DIR', 'checks/out'), f'{os.path.splitext(os.path.basename(path))[0]}-{kind}.json')
     sev = [] if '--all' in flags else ['--severity-error']
     cmd = ['kicad-cli', 'pcb' if kind == 'drc' else 'sch', kind, *sev, '--format', 'json', '-o', out, path]
+    if kind == 'drc':   # every error on a track, not only the first found (which varies run to run)
+        cmd.insert(3, '--all-track-errors')
+        cmd.insert(3, '--refill-zones')   # pours refilled in memory first: a stale fill can't hide a gap [reported: HV pulse board, 2026-12-10]
     r = subprocess.run(cmd, capture_output=True, text=True)
     try:
         d = json.load(open(out))

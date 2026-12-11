@@ -103,6 +103,8 @@ round for what changed; `reference/fab-files-audit-order.md` has what made an ou
 | `via_in_pad.py` | Vias whose drill lands in an SMD pad (DRC doesn't flag this) |
 | `finish_routes.py` | Grid router for what the autorouter leaves, and negotiated routing (PathFinder) for a dense group of nets before it runs |
 | `drift.py` | Owner's KiCad edits since the last generation |
+| `rules_fire.py` | Proof that each custom DRC rule fires (a clean DRC proves nothing about a rule that can't) |
+| `stress.py` | Per-part stress in each state against its ratings |
 | `release.py` | The money gate |
 | `audit_pack.py` | Read-only pack and prompt for the second model |
 
