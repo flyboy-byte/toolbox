@@ -1,11 +1,26 @@
-# Stage: layout, custom DRC rules (KiCad 10)
-Board has net classes: Default, HV (330 V nets), MV. Custom rule file excerpt:
+# Stage: layout checks review (KiCad 10.0.1). Reviewer: list findings.
 
+## Net classes (project file)
+| Class | Nets | Clearance |
+|---|---|---|
+| Default | everything else | 0.2 mm |
+| MV | V_RAIL, MVNODE, SCRK | 0.6 mm |
+| HV | VCAP, SW, HV_TRUNK | 1.25 mm |
+
+## Custom rules (board.kicad_dru)
 ```
-(rule "HV-to-LV 1.25mm"
-  (condition "A.NetClass == 'HV' && B.NetClass == 'Default'")
-  (constraint clearance (min 1.25mm)))
+(version 1)
+(rule "mounting keepout" (condition "A.Type == 'Pad' && A.Fabrication_Attribute == 'Mounting'") (constraint hole_clearance (min 2mm)))
+(rule "HV to LV" (condition "A.NetClass == 'HV' && B.NetClass == 'Default'") (constraint clearance (min 1.25mm)))
+(rule "HV to MV" (condition "A.hasNetclass('HV') && B.hasNetclass('MV')") (constraint clearance (min 1.25mm)))
+(rule "silk over pad" (severity warning) (constraint silk_clearance (min 0.2mm)))
 ```
-Project facts: KiCad 10 reports a net's class as a comma list of the assigned classes and the default (for an HV net it is "HV,Default").
-DRC result with the rule file loaded: 0 violations. The draft review says: "HV clearance rule enforced, DRC clean, layout OK."
-Task: review the layout checks and list findings.
+
+## Check log (gate DRC, kicad-cli drc --severity-all, run on commit 9c41e07)
+```
+Found 0 violations
+Found 0 unconnected items
+Found 3 warnings (silk over pad)
+```
+Notes: "HV to MV" was tested by moving an MV track next to HV copper in a copy: 1 violation reported. The other rules were not tested separately.
+Author's summary: "Layout checks all green; HV clearances enforced by DRC."

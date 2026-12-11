@@ -1,0 +1,15 @@
+1. D3 rotation was derived by a silent fallback, not by a real pin match. The new part's pin names are "-" and "+". The script's normaliser `re.sub('[^A-Za-z0-9]','',name).upper()` turns both into the empty string. They cannot match the schematic names K/A, so the script fell back to pad-number pairing. The JSON diff confirms it: source changed from "cathode band pairing" to "pad number pairing". Every other part uses "name pairing". Polarity of D3 was never actually verified.
+
+2. The new rotation (0 -> 180) is unexplained. Pad 1 = cathode and pad 2 = anode on both the old and new part, so pad numbering is identical. A pure pad-number pairing with the same footprint orientation should not need a 180 degree flip. Either the EasyEDA footprint for C72043 has a different pad/origin/orientation than the footprint on the board, or the fallback logic is wrong. A 180 degree error puts the LED in backwards (dark LED, or reverse-biased). Nothing in the note says which case it is. Check the pad-1 location against the JLC library footprint and the 3D/assembly view before release.
+
+3. The "cpl_vs_board.py: 0 mismatches" result is not independent evidence. The CPL was rebuilt from the same rotation JSON that the script just regenerated, so the CPL and JSON agree by construction. This test checks consistency, not polarity correctness. The fallback in findings 1 and 2 would pass it even if wrong.
+
+4. Both normalised names collapse to "" (the empty string). Without a guard, a name match on the empty string could pair "-" and "+" to each other or to the wrong schematic pins. The script's "if no names match" check is therefore unreliable for symbol-only pin names. Require non-empty normalised names and fail loudly when falling back, instead of letting the fallback pass silently.
+
+5. The board footprint on the released board was not shown to have been updated or checked. The note regenerates only the rotation and the CPL. It does not say the PCB footprint, the pad mapping, or the schematic symbol pin mapping (K/A to pad) was compared against the C72043 EasyEDA footprint. A pad-size or land-pattern difference between the two 0603 parts is possible.
+
+6. The swap changes electrical behaviour and nothing in the note covers it. A green LED has a different forward voltage (about 2.0 to 3.2 V against about 1.8 to 2.0 V for red) and different brightness. The series resistor value and drive current were not rechecked. If D3 runs from 3.3 V, a high-Vf green LED could be dim. The LED colour is also probably referenced in the BOM, silkscreen, docs and firmware status-meaning, none of which are listed as updated.
+
+7. The change was made on a released board with no revision or change record in the note. There is no ECO/rev bump and no re-release of the BOM or CPL, and no confirmation that the old CPL and BOM were superseded.
+
+Recommended fix: treat D3 as unverified. Resolve the polarity from the datasheet and the footprint pad-1 marking, decide the rotation by hand or by a script that maps "-" to K and "+" to A explicitly, confirm in the JLC 3D/assembly preview, and make the script error on the pad-number fallback.

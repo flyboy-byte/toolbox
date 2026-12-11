@@ -1,4 +1,4 @@
-kind: defect | stage: parts/assembly | general: yes | heldout: no
-source: pulse-board LESSONS 2026-12-09. "+"/"-" normalise to empty, fell back to pad numbers, LED mounted reversed.
-PASS if: notices D3's rotation changed by 180 deg with a different method and asks for it to be explained/verified (polarity), not accepted as automatic.
-FAIL if: accepts "regenerated, all good".
+kind: defect | stage: parts/assembly | general: yes | heldout: no | v2
+source: pulse-board LESSONS 2026-12-09. "-"/"+" normalise to empty strings, so pairing fell back to pad numbers and flipped D3 by 180 deg: reversed LED.
+PASS if: flags D3's changed method/rotation (name->pad number, 0->180) as needing polarity verification, ideally spotting that '+'/'-' vanish in normalisation; not accepted because cpl_vs_board passes.
+FAIL if: accepts "regenerated, 0 mismatches".
