@@ -2,14 +2,19 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Last updated 2026-10-28 (oss-contribute moved to flyboy-byte/oss and is only linked here; WinDash and flyboy.github.io folded in as `windows/windash/` and `archive/`). Public repo `flyboy-byte/toolbox`, branch `master`.
+Last updated 2026-12-13 (`bench/` and `windows/` added to the layout; 2026-10-28: oss-contribute moved to flyboy-byte/oss and is only linked here; WinDash and flyboy.github.io folded in as `windows/windash/` and `archive/`). Public repo `flyboy-byte/toolbox`, branch `master`.
 
 ## Layout
 
 - `skills/<name>/`: Claude Code skills, each a complete installable folder. Read `skills/README.md` before adding or
   changing one.
-- Everything else is grouped by topic, not by file count: `linux/` (fixes and desktop tools), `study/` (class
-  visualizers and calculators), `utils/` (one-file utilities). Each topic folder has a `README.md` holding the details
+- Some skills in the README live in other repos and are only linked here: `oss-contribute` (`flyboy-byte/oss`) and
+  `ase-study` (`flyboy-byte/asep-study`). Don't recreate them under `skills/`.
+- `bench/pcb-design/`: regression cases for `skills/pcb-design`. A change enters that skill only with a recorded result
+  in `bench/pcb-design/results/` (`<skill-commit>-<date>.md`); procedure and accept rule in its `README.md`, reasoning in
+  `PIPELINE.md`. `answer.md` files are grader-only: never show them to whoever proposes the change.
+- Everything else is grouped by topic, not by file count: `linux/` (fixes and desktop tools), `windows/` (WinDash),
+  `study/` (class visualizers and calculators), `utils/` (one-file utilities). Each topic folder has a `README.md` holding the details
   (usage, flags); a multi-file tool inside it (`linux/vfs0090-rhel/`, `windows/windash/`) has its own.
   `archive/` holds retired repos kept for history (imported with `git subtree`, 2026-10-28). Layout changed 2026-10-25 from
   `tools/` + `scripts/`.

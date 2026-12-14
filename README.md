@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Claude%20Code-8%20skills-d97757" alt="8 Claude Code skills">
+  <img src="https://img.shields.io/badge/Claude%20Code-11%20skills-d97757" alt="11 Claude Code skills">
   <img src="https://img.shields.io/badge/desktop-Arch%20%2B%20niri-1793d1" alt="Arch + niri">
   <img src="https://img.shields.io/badge/scripts-Python%203-3776ab" alt="Python 3">
   <img src="https://img.shields.io/badge/license-MIT-informational" alt="MIT">
@@ -41,6 +41,8 @@ task calls for them. Each one is self-contained, with a README for people.
 | [**pkgfilter**](skills/pkgfilter/) | Finds what's eating your disk and which Arch packages are bloat, explains how safe each big folder is to clear, and leaves the deleting to you. Remembers what you said to keep. | My own Arch laptop |
 | [**youtube-context**](skills/youtube-context/) | Turns a YouTube video into a timestamped transcript with chapters that Claude can read and cite, or searches YouTube for videos on a topic. Captions only, no API key, nothing but `yt-dlp` needed. | Tried on a few videos, 2026-12-02 |
 | [**deliberative-review**](skills/deliberative-review/) | Independent reasoning between AI agents with the owner relaying: one builds, another challenges its direction. Keeps who-said-what straight (owner decisions vs leanings vs a peer's proposal), treats a pasted review as input, never as permission, and stops when the exchange stops producing anything new. Works through a plain chat as the reviewer. | A Fencecraft pulse-board discussion, ChatGPT and Claude, 2026-12-08 |
+| [**big-picture**](skills/big-picture/) | A short top-down rundown of where a project stands: verdict, map, biggest risk, next step, in about 20 lines. | My own projects |
+| [**decision-slideshow**](skills/decision-slideshow/) | Turns several open decisions into a tap-through page with pictures of the options; later slides adapt to earlier picks. | My own projects |
 
 <table>
   <tr>
@@ -113,6 +115,7 @@ One-file utilities. Details in [`utils/README.md`](utils/README.md).
 | [`strip_passwords.py`](utils/strip_passwords.py) | Google Passwords export → list of domains, credentials dropped. |
 | [`chat_compress.py`](utils/chat_compress.py) | Shrinks an AI chat markdown export for re-upload. |
 | [`teleprompter.py`](utils/teleprompter.py) | Scrolling teleprompter for video scripts (tkinter). |
+| [`prune-empty-sessions.py`](utils/prune-empty-sessions.py) | Removes Claude Code session files that hold no conversation; dry run by default. |
 | [`whitepaper-formatter.html`](utils/whitepaper-formatter.html) | Raw research text → structured white paper with the Claude API, without rewriting it. |
 
 ## Dotfiles

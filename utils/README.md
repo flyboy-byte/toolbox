@@ -8,6 +8,7 @@ One-file utilities. Python 3 unless noted; none of them call a network service e
 | [`strip_passwords.py`](strip_passwords.py) | Turns a Google Passwords CSV export into a plain list of domains, dropping the credentials. |
 | [`chat_compress.py`](chat_compress.py) | Shrinks an AI chat markdown export for re-upload. |
 | [`teleprompter.py`](teleprompter.py) | Scrolling teleprompter for video scripts (tkinter). |
+| [`prune-empty-sessions.py`](prune-empty-sessions.py) | Removes Claude Code session files that hold no conversation; dry run by default. |
 | [`whitepaper-formatter.html`](whitepaper-formatter.html) | Browser page that turns raw research text into a structured white paper with the Claude API, without rewriting it. |
 
 ---
@@ -62,3 +63,13 @@ Adds a title, table of contents and headings without rewriting or reordering you
 
 - **In claude.ai:** paste the file in as an artifact and leave the API key blank; your session handles auth.
 - **Standalone:** open the file and paste your own Anthropic API key. It's used for that one request and never stored.
+
+## prune-empty-sessions.py
+
+Looks through `~/.claude/projects` for session files with no messages. It keeps any that hold file-history backups
+(Claude Code's undo data) or lines it can't read, and never touches subagent transcripts.
+
+```bash
+python utils/prune-empty-sessions.py            # dry run, lists what it would delete
+python utils/prune-empty-sessions.py --delete   # delete them
+```
