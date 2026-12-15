@@ -71,6 +71,8 @@ module.exports = (config) => withGradleProperties(config, (c) => {
 
 The flags are read only in the `release` build type, so debug builds are unaffected. After turning
 R8 on:
+0. Raise metaspace: R8 needs more than Expo's 512m default (`react-native-expo.md`, "jvmargs goes
+   after prebuild"). [seen]
 1. Run the **determinism check**: retry the F-Droid build job (or build twice) and `cmp` the APKs.
 2. Test the release APK on a device: R8 can strip classes that reflection or native modules need.
    Add keep rules where it does.

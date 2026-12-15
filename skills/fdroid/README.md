@@ -205,7 +205,7 @@ Once the app is in and on `AutoUpdateMode: Version` + `UpdateCheckMode: Tags`:
 7. Writing `$VERCODE$` in the YAML; it is `$$VERCODE$$`.
 8. Running your own `rewritemeta` and pushing the result; let CI's job print the diff and apply that.
 9. Starting a new branch from an old one, or rebasing, and quietly undoing fixes a maintainer already made.
-10. Trusting a green fork pipeline. The real build server is offline; check its log.
+10. Trusting a green fork pipeline. It is a different machine from the build server; check the server log.
 11. Wide `scanignore` entries; single files only, with the reason in the MR.
 12. Putting summary/description in the YAML; it belongs in your repo's fastlane folder.
 13. Running the release APK on a real phone for the first time only after the MR is open.

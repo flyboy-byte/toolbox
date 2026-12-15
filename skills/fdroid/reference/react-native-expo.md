@@ -36,8 +36,8 @@ reproducible), except where marked. Re-check the template upstream
       - sed -i 
         's/android.enablePngCrunchInReleaseBuilds=true/android.enablePngCrunchInReleaseBuilds=false/'
         android/gradle.properties
-      - sed -i 's/org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=512m/'
-        android/gradle.properties
+      - sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g
+        -Dfile.encoding=UTF-8/' android/gradle.properties
       - sed -i -e '/signingConfig /d' android/app/build.gradle
       - sed -i 's/versionCode .*/versionCode $$VERCODE$$/' android/app/build.gradle
       - sed -i 's/^android {$/android {\n    splits { abi { enable true; reset();
@@ -66,13 +66,20 @@ the ABI in `binary:`), then `VercodeOperation: [10 * %c + 1 .. + 4]`.
   server. It makes `resources.arsc` differ between machines. Filtering every address out removes
   it. [seen]
 - **foojay sed**: the RN plugin's `settings.gradle.kts` applies the foojay toolchain resolver,
-  which tries to download a JDK. Fork CI has internet so it passes; the offline build server
-  fails. A maintainer added this line to a merged recipe in October 2026; the upstream template
-  may not have it yet. [seen]
+  which can auto-download a JDK. A maintainer added this line to a merged recipe in October 2026
+  (empty commit message); the upstream template may not have it yet. [seen] Keep it, but it is not
+  proven necessary: in December 2026 an SDK 57 app without it got through Gradle configuration and
+  all the way to R8 on the real build server. [seen]
 - **`npx expo prebuild -p android --clean`**: regenerates `android/` from `app.json` and config
   plugins. Reviewers require it even if `android/` is committed. Consequence: **anything edited
   by hand in `android/` is discarded on F-Droid.** [seen]
 - **PNG crunch off, jvmargs**: determinism and memory on the server. [seen]
+- **jvmargs goes after prebuild.** `prebuild --clean` rewrites `android/gradle.properties` with
+  Expo's default (`-Xmx2048m -XX:MaxMetaspaceSize=512m`), so a sed before it, including one on
+  `../gradle.properties`, does nothing. 512m metaspace with R8 on died on the real build server with
+  `OutOfMemoryError: Metaspace` in `minifyReleaseWithR8`, **after fork CI had passed with the same
+  value**. Use at least 1g with R8; 8g/2g is what a maintainer picked and passes fork CI (build
+  server result still pending, 2026-12). [seen]
 - **Remove `signingConfig`**: F-Droid builds unsigned. [seen]
 - **ABI splits with `android.splits.abi`**, not `ndk { abiFilters }`: with AGP 8 and RN, the
   prebuilt `.so` files from npm packages come in through AAR extraction and bypass `abiFilters`

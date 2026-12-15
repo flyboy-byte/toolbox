@@ -35,8 +35,8 @@ Notes:
 - `fdroid rewritemeta <appid>` is in the official guide. Our experience: output from a **stale**
   fdroidserver differed from CI, so CI's `fdroid rewritemeta` job stays the authority. Using the
   container with a fresh fdroidserver master is the careful way if you do run it. [seen]
-- A local `fdroid build` has internet, like fork CI. It won't expose "needs network" failures that
-  the real build server (offline) would. Check the real build log after merge. [seen]
+- A local `fdroid build` is not the build server: memory limits and environment differ, and a build
+  that passes locally or in fork CI can still fail there. Check the real build log after merge. [seen]
 
 ## 3. A full fork pipeline (the real check short of the build server)
 

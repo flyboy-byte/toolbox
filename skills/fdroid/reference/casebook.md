@@ -28,8 +28,8 @@ reproducible.
   bump, changelogs for the four final codes, fork Run 1, sign, GitHub release (creates the tag),
   Run 2, done. Releases 1.7.4 (2026-10-09) and 1.8.0 (2026-10-19) went out this way.
 - **A surprise after the fork was green:** a maintainer added a sed removing the foojay toolchain
-  resolver from the RN Gradle plugin, because the real build server is offline. Fork CI had never
-  shown it. All four builds then verified and were listed on f-droid.org about five days after the
+  resolver from the RN Gradle plugin (no reason given; assumed to be a JDK download). Fork CI had never
+  shown a problem. All four builds then verified and were listed on f-droid.org about five days after the
   tag.
 
 ## Case B: second Expo app by the same author, in review
@@ -43,8 +43,13 @@ Local-first catalog app, Expo SDK 57 / RN 0.86, monorepo (`subdir: app/android/a
   data provenance question honest (the app stopped bundling a catalog whose licence it could not
   confirm, an inclusion-policy lesson), and update the MR to the newest release. The author also
   dropped x86/x86_64 to keep the MR simple.
-- Gap found later by comparing with Case A: the branch had no foojay sed, so its real build would
-  fail even with a green fork pipeline. `check-recipe.py` now flags it.
+- The branch had no foojay sed. It was predicted to fail the real build for that reason; it did not.
+- **Merged, then failed on the build server** with R8 out of metaspace, although fork CI had passed
+  and verified both APKs. A maintainer bumped the heap twice with a line placed before
+  `expo prebuild --clean`, which discards it. The fix was a short follow-up MR from the author moving
+  the setting after prebuild; both builds passed and verified in its pipeline. [seen]
+- Merge to first build-server log took about 17 days. The developer had to go and read the log; watch
+  for it instead of assuming a merged app will appear. [seen]
 - Lesson: when you have a recipe that was accepted, copy the **latest merged upstream version**,
   not your old branch.
 
@@ -79,5 +84,5 @@ Read from the public MR; the author is not the user. Useful as a list of things 
 2. Reviewers repeat themselves when a fix gets lost. Keep a list of every reviewer request in the MR
    and check each still holds before each push.
 3. Reproducibility is a process problem (sign their output), not mostly a toolchain problem.
-4. Green CI does not mean installs and runs, and it does not mean the offline build server succeeds.
+4. Green CI does not mean installs and runs, and it does not mean the build server succeeds.
 5. Size questions arrive late (after the first green build). Decide ABIs and R8 up front.

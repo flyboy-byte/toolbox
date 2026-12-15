@@ -16,6 +16,7 @@ Look at the failing job's log before anything else:
 | `fdroid build` fails: NDK not found | Wrong `ndk:` | Use the exact version the project's Gradle expects; the server installs it. [seen] |
 | Build passes but 4 universal APKs | `abiFilters` used instead of `splits` | `react-native-expo.md` ABI section. [seen] |
 | Build OOM / killed | Gradle workers | Raise `org.gradle.jvmargs` in `gradle.properties` via sed; lower parallelism. [seen] |
+| `OutOfMemoryError: Metaspace` at `minifyReleaseWithR8` (Expo) | jvmargs set before `prebuild --clean`, or metaspace 512m | Sed `^org.gradle.jvmargs=` right **after** prebuild, metaspace 1g or more. The log line "configured max metaspace is ..." shows what Gradle really got. [seen] |
 | `check apk` fails: signature / `binary` | Reference APK problem | See below. |
 | Pipeline never starts / "needs verification" | GitLab account verification | Tell the user; don't try to work around. [docs] |
 
@@ -55,7 +56,7 @@ Look at the failing job's log before anything else:
 | Label `reproducible-builds` but no `Binaries` | Label doesn't match the recipe | Add verified `Binaries`, or ask a maintainer to remove the label; note the permanent key consequence (`signing-keys.md`). [seen] |
 | Release is newer than the open MR's version | MR recipe is stale | Update the MR to the latest release ("if you release a new version please update this MR"). [seen] |
 | App starts in CI screenshots but crashes on a phone | Engine swap, missing keep rules after R8, stripped class | Device pass on the release APK; keep Hermes; add keep rules. [seen/reported] |
-| Pipeline green on fork, build server fails | Fork has internet, server doesn't | Real log at `monitor.f-droid.org/builds/log/<appid>/<code>`. [seen] |
+| Pipeline green on fork, build server fails | Different machine and limits than CI (memory seen) | Real log at `monitor.f-droid.org/builds/log/<appid>/<code>`. [seen] |
 
 ## Local environment
 

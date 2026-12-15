@@ -100,12 +100,24 @@ if is_rn:
         (r'buildFromSource', "FAIL", "buildFromSource sed on package.json (template)"),
         (r"jvmToolchain.*17/21|s/17/21", "FAIL", "JDK 17 -> 21 sed on the RN gradle plugin (template)"),
         (r"Inet4Address", "WARN", "LAN-IP sed on AgpConfiguratorUtils.kt (resources.arsc differs per build host otherwise)"),
-        (r"foojay", "FAIL", "foojay sed (the offline build server cannot download a JDK; fork CI can, so it hides this)"),
+        (r"foojay", "WARN", "foojay sed (maintainers add it; stops Gradle auto-downloading a JDK)"),
         (r"signingConfig", "WARN", "removal of release signingConfig"),
         (r"VERCODE", "INFO", "$$VERCODE$$ sed (only needed with VercodeOperation)"),
     ]
     for b in builds[-4:]:
         t = text(b)
+        pre = lines_of(b, "prebuild")
+        at = next((i for i, s in enumerate(pre) if "expo prebuild" in s), None)
+        if at is not None:
+            mem = re.compile(r"jvmargs|MaxMetaspaceSize")
+            if any(mem.search(s) for s in pre[:at]):
+                out("FAIL", f"build {b['versionCode']}: memory setting before 'expo prebuild --clean' is discarded; move it after")
+            after = " ".join(s for s in pre[at + 1:] if mem.search(s))
+            size = re.findall(r"MaxMetaspaceSize=(\d+)([mMgG])", after)
+            if not size:
+                out("WARN", f"build {b['versionCode']}: no jvmargs after prebuild (Expo default is 512m metaspace, too small for R8)")
+            elif int(size[-1][0]) * (1024 if size[-1][1].lower() == "g" else 1) < 1024:
+                out("WARN", f"build {b['versionCode']}: metaspace {size[-1][0]}{size[-1][1]} is too small for R8")
         for rx, lvl, label in needs:
             if not re.search(rx, t): out(lvl, f"build {b['versionCode']}: no {label}")
         if "node_modules" not in " ".join(lines_of(b, "scandelete")): out("FAIL", f"build {b['versionCode']}: scandelete: node_modules missing (template)")

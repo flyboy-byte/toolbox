@@ -87,10 +87,10 @@ after every pipeline result. Keystore paths and aliases go in a gitignored note;
 1. **Follow the official template for the stack exactly** (`templates/` in fdroiddata), then compare
    with recently merged recipes on the same stack. "Follow the template" means every part.
 2. **Start every fork branch from a freshly fetched `upstream/master`.** Maintainers edit recipes
-   directly (e.g. adding a line the offline server needs); an old branch silently drops their fixes.
+   directly (e.g. adding a line the build server needs); an old branch silently drops their fixes.
    After any rebase or sync, diff against the last reviewed commit.
-3. **Fork CI is not the build server.** Fork pipelines have internet; the real build server doesn't.
-   After every release, read the real log: `https://monitor.f-droid.org/builds/log/<appid>/<code>`.
+3. **Fork CI is not the build server.** It is a different machine; a recipe that passed and verified in
+   CI has still failed there (out of memory). After every release, read the real log: `https://monitor.f-droid.org/builds/log/<appid>/<code>`.
 4. **CI decides formatting.** If the `fdroid rewritemeta` job fails, apply its printed diff exactly. A
    rewritemeta from a stale local fdroidserver gave different output; the container with a fresh
    fdroidserver is the careful local option.

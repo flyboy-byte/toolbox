@@ -12,7 +12,7 @@ seen once. Don't present a [reported] item to the user as a rule.
 | Your fork | gitlab.com/<you>/fdroiddata | Where you push branches. Its CI runs the same checks and a real `fdroid build`. |
 | RFP | gitlab.com/fdroid/rfp | "Request for packaging" issues. Optional for authors submitting their own app; reference one if it exists. [docs] |
 | Fork CI | your fork's pipelines | lint, rewritemeta, schema validation, checkupdates, fdroid build, check apk, check source code, ... Has internet. [seen] |
-| Build server | F-Droid infra | Builds merged recipes for release. **Offline** apart from `sudo:` apt installs. Logs at `https://monitor.f-droid.org/builds/log/<appid>/<versionCode>`. [seen] |
+| Build server | F-Droid infra | Builds merged recipes for release. A separate machine from CI, with its own limits. It does fetch npm and Gradle dependencies (seen 2026-12); don't assume it is fully offline. Logs at `https://monitor.f-droid.org/builds/log/<appid>/<versionCode>`. [seen] |
 | Index | f-droid.org | Published periodically after builds. API: `https://f-droid.org/api/v1/packages/<appid>`. [seen] |
 | checkupdates bot | upstream master | Watches your tags and commits "Update <App> to <code>" with new build blocks. [seen] |
 
@@ -66,6 +66,16 @@ seen once. Don't present a [reported] item to the user as a rule.
 - The build server builds the merged versions; the index picks them up on a later publish.
   Days, not hours, is normal. [seen]
 - Use `scripts/fdroid-status.sh <appid>` to see every layer at once.
+
+## Fixing a merged recipe (build-server failure)
+
+1. Read the real log: `https://f-droid.org/repo/<appid>_<code>.log.gz` (also shown on the monitor). [seen]
+2. New branch from fresh `upstream/master`; change only the recipe, one fix, every block of the
+   current version. No app commit or new release if the recipe alone fixes it.
+3. Push and check the fork pipeline, then open a small MR: what failed, why, what changed, log links.
+   The new-app template says to replace its text for other MRs. The bot copies the latest blocks, so
+   the fix carries into later versions. [seen]
+4. After merge, read the build-server log again. A green pipeline is not the proof.
 
 ## Updates (after the app is in)
 
