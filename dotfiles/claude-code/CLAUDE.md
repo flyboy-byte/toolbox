@@ -26,6 +26,13 @@ scaffolding in a project that hasn't asked for it.
   scaffolded one, read `STATE.md` first. KiCad 10.0.8 is installed (`kicad-cli`, 2026-12-02). Owner answers for it:
   `~/.config/pcb-design/owner.md`.
 
+## Clock
+
+A hook (`~/.claude/hooks/time-aware.sh`) puts a `[time] now ...` line into every message. Trust it over the date in the system
+prompt or your own guess; never say "last night" or "today" without it. Write absolute dates. After a `LONG PAUSE` note, re-check
+anything seen earlier (builds, git, the phone) before relying on it. The line is only refreshed when Logan sends a message, so
+during long work run `date` before and after.
+
 ## This file is published
 
 A public copy lives at `flyboy-byte/toolbox`, `dotfiles/claude-code/CLAUDE.md`. After editing
