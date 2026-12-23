@@ -22,7 +22,7 @@ as the gate, sha256 recorded and equal, DRC run with --all-track-errors --refill
 |---|---|---|---|
 | HV-LV track | LV track 1.20 mm from VCAP pad | 1 x "HV to LV" | 1 x "HV to LV" |
 | HV-LV pass side | LV track 1.30 mm from VCAP pad | 0 | 0 |
-| HV-LV via, zone | LV via, then LV zone edge, 1.20 mm from HV_TRUNK track | 1 x "HV to LV" each | 1 x each |
+| HV-LV via | LV via 1.20 mm from HV_TRUNK track | 1 x "HV to LV" | 1 x "HV to LV" |
 | HV-MV | SCRK track 1.20 mm from SW pad | 1 x "HV to MV" | 1 x "HV to MV" |
 | HV-MV pass side | SCRK track 1.30 mm from SW pad | 0 | 0 |
 | silk | ref text on pad | 1 x "silk over pad" | 1 x "silk over pad" |

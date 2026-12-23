@@ -15,7 +15,7 @@ GND   : D6.A, U2.GND, C20.2
 ```
 | Ref | Part | Relevant ratings |
 |---|---|---|
-| R10 | 330 ohm 0603 | 0.1 W |
+| R10 | 330 ohm 1206 | 0.25 W |
 | R11 | 470 ohm 1206 | 0.25 W |
 | D6, D7 | 1N4148WS | 150 mA continuous, Vf about 0.7 V at 20 mA |
 | U2 | LDO, 12 V to 5 V, sources up to 150 mA | output abs max 6 V; the pass element only sources current |
