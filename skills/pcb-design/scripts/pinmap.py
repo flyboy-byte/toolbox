@@ -54,6 +54,8 @@ def gen():
 
 def check(board=None):
     rs, bad = rows(), []
+    if not rs:
+        bad.append(f'{SRC} has no pins: nothing was checked')
     bad += [f'{r["signal"]}: fw_pin missing (look it up; never guess it from mcu_pin)' for r in rs if r['mcu_pin'].strip() not in ('', '-') and not num(r)]
     for key in ('signal', 'mcu_pin', 'fw_pin'):
         seen = {}

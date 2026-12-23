@@ -47,8 +47,8 @@ def row(refs, part, temp, tsrc, checks):
 def level(n, f, rating, kind):
     if rating is None:
         return 'RISK'
-    nr = n / rating
-    fr = 0 if f is None else (f / float(kind[1:]) if kind.startswith('v') else f / rating)
+    nr = abs(n / rating)   # a stress of the other sign (reverse voltage, sinking current) still counts
+    fr = 0 if f is None else abs(f / float(kind[1:]) if kind.startswith('v') else f / rating)
     if kind == 'pulse':
         return 'OK' if nr <= 0.8 and fr <= 0.8 else 'RISK'
     if nr > 1.0 or fr > 1.0:
@@ -89,12 +89,15 @@ def main():
             worst = max(worst, lv, key=rank.get)
             temp = '' if i else ('-' if t is None else f"{t[0]}..{t[1]} C ({x['tsrc']})")
             rt = '?' if rating is None else f'{rating:g}'
-            pct = '?' if not rating else f'{100 * n / rating:.0f} %'
+            pct = '?' if not rating else f'{abs(100 * n / rating):.0f} %'
             lines.append(f"| {' '.join(x['refs']) if i == 0 else ''} | {x['part'] if i == 0 else ''} | {temp} | {what} | "
                          f"{rt} {unit} | {n:.3g} | {'-' if f is None else f'{f:.3g}'} | {pct} | {lv} | {src} |")
     table = (f'| Refs | Part | Temp (req. {TEMP_REQ[0]}..{TEMP_REQ[1]} C) | Stress | Rating | {STATES[0]} | {STATES[1]} | '
              f'{STATES[0]} / rating | Level | Source / working |\n|---|---|---|---|---|---|---|---|---|---|\n' + '\n'.join(lines))
     print(table)
+    if not board:
+        print('\nno fitted parts found in the board file: nothing was checked')
+        worst = 'FAIL'
     missing = sorted(board - covered)
     if missing:
         print('\nparts on the board with no stress row:', ' '.join(missing))

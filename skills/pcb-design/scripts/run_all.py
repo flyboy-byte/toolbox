@@ -32,6 +32,9 @@ def main():
         env['CHECKS_REPORT_DIR'] = os.path.abspath(report)   # kicad_check.py writes its reports there
     checks = json.load(open('checks/checks.json'))
     today = datetime.date.today().isoformat()
+    if not checks:
+        print('FAIL checks/checks.json lists no checks')
+        return 1
     results = []
     for c in checks:
         files = {f: sha(f) for f in c.get('files', [])}

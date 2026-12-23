@@ -18,8 +18,12 @@ def main(kind, path, *flags):
     if kind == 'drc':   # every error on a track, not only the first found (which varies run to run)
         cmd.insert(3, '--all-track-errors')
         cmd.insert(3, '--refill-zones')   # pours refilled in memory first: a stale fill can't hide a gap [reported: HV pulse board, 2026-12-10]
+    if os.path.exists(out):
+        os.remove(out)   # last run's report must never stand in for this one
     r = subprocess.run(cmd, capture_output=True, text=True)
     try:
+        if r.returncode:
+            raise ValueError
         d = json.load(open(out))
     except (OSError, ValueError):
         print(f'{kind} did not run: ' + ((r.stderr or r.stdout).strip().splitlines() or ['no output'])[-1]); return 1

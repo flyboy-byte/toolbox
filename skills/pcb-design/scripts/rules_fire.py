@@ -99,7 +99,14 @@ def apply(b, c):
     raise SystemExit(f"FAIL rules_fire: case {c['name']} needs move, track or via")
 
 
-def run_case(pcb, c):
+def seen(x):
+    return json.dumps([x.get('type'), x.get('description'), x.get('items')], sort_keys=True)
+
+
+def run_case(pcb, c, before=()):
+    if not any(k in c for k in ('expect', 'expect_type', 'expect_item')):
+        print(f"FAIL {c['name']}: no expect, expect_type or expect_item, so any violation would satisfy it")
+        return False
     with tempfile.TemporaryDirectory() as td:
         base = os.path.splitext(pcb)[0]
         for ext in ('.kicad_pro', '.kicad_dru'):
@@ -127,7 +134,7 @@ def run_case(pcb, c):
         if 'expect_item' in c and c['expect_item'] not in json.dumps(x.get('items', [])):
             return False
         return True
-    h = [x for x in v if hit(x)]
+    h = [x for x in v if seen(x) not in before and hit(x)]   # the unbroken board's own violations prove nothing
     print(f"{'ok  ' if h else 'FAIL'} {c['name']}: {h[0]['description'][:90] if h else 'no matching violation reported'}")
     return bool(h)
 
@@ -137,7 +144,9 @@ def main():
     cfg = json.load(open(cfg_path))
     pcb = os.path.abspath(cfg['board'])
     ok = True
-    base = [x for x in drc(pcb) if 'clearance' in x['type'] and x['severity'] == 'error']
+    unbroken = drc(pcb)
+    before = {seen(x) for x in unbroken}
+    base = [x for x in unbroken if 'clearance' in x['type'] and x['severity'] == 'error']
     print(f"{'ok  ' if not base else 'FAIL'} unbroken board: {len(base)} clearance errors")
     ok &= not base
     dru = os.path.splitext(pcb)[0] + '.kicad_dru'
@@ -147,8 +156,11 @@ def main():
         if r not in covered and r not in cfg.get('no_case_ok', {}):
             print(f"FAIL rule '{r}' has no fire case (add one, or list it in no_case_ok with the reason)")
             ok = False
+    if not cfg['cases']:
+        print('FAIL no fire cases: nothing was proven')
+        ok = False
     for c in cfg['cases']:
-        ok &= run_case(pcb, c)
+        ok &= run_case(pcb, c, before)
     print(f"{'PASS' if ok else 'FAIL'} rules fire: {len(cfg['cases'])} cases, {len(rules)} custom rules")
     return 0 if ok else 1
 

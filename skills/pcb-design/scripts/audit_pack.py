@@ -79,7 +79,7 @@ def main(rev, files):
         print(f'  not included (not found): {f}')
     if not os.environ.get('AUDIT_HANDOFF') and (not m or re.search(r'<[^>\n]+>', m.group(0))):
         print('  WARNING: the hand-off in AUDIT.md still has <placeholders>; fill it before sending')
-    return 0
+    return 1 if any(f.partition('=')[0] in missing for f in files) else 0   # a file named on the command line must be in
 
 
 if __name__ == '__main__':
