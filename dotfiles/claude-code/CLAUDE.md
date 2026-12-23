@@ -16,7 +16,8 @@ scaffolding in a project that hasn't asked for it.
   in the session scratchpad. A preference, not a hard rule.
 - Sessions are often driven remotely from a phone (that's what `afk-host` is for), so work should
   stay legible in files rather than only in the transcript.
-- Disk space, "what's eating my storage", home-folder cleanup or package bloat: use the `pkgfilter`
+- Disk space, "what's eating my storage", home-folder cleanup or package bloat: first read `herdr-disk report` (fast parallel scan,
+  JSON, includes what grew and a suggest-only cleanup plan; `herdr-disk -h`), then use the `pkgfilter`
   skill (`~/.claude/skills/pkgfilter`, script `scripts/agentpkgfilter.py`; source repo
   `flyboy-byte/toolbox`, folder `skills/pkgfilter/`). Don't ask where the script is, and never
   delete on Logan's behalf: suggest, he runs it.
