@@ -2,8 +2,8 @@
 
 ## First power-up on a small bench `[judgment]`
 
-Every board, before anything else. Written for a multimeter and a soldering iron; a bench supply makes it easier but
-isn't needed.
+Every board, before anything else (firmware checks to run first: `firmware.md`). Written for a multimeter and a soldering iron; a bench
+supply makes it easier but isn't needed.
 
 1. **Look first.** Under light and magnification: solder bridges on hand-soldered pins, part orientation (diodes,
    LEDs, ICs, polarised caps) against the order CPL and silkscreen.

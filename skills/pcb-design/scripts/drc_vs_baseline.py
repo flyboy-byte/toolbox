@@ -7,16 +7,27 @@ BASELINE is a .kicad_pcb file or `git:<ref>:<path>` (e.g. `git:master:hardware/b
 board is in). Use it when extending an existing board: the original's own errors are subtracted by (type, sorted item
 descriptions), so only what your changes added shows. Both boards are upgraded to the installed KiCad first. Exit 0
 only with no new violations and nothing unconnected. Needs kicad-cli. `[reported: wideband carrier, 2026-10-23]`
+
+Errors count, and so do the warning types in FAB_WARNINGS: KiCad rates them warnings by default, but the fab or the
+board cares. An errors-only comparison hid two vias drilled into each other (hole_to_hole) behind "0 new" for a dozen
+runs. `[reported: wideband carrier, 2026-10-24]`
 """
 import json, os, subprocess, sys, tempfile
 
+FAB_WARNINGS = {'hole_to_hole', 'holes_co_located', 'hole_clearance', 'drill_out_of_range', 'annular_width',
+                'via_diameter', 'track_width', 'clearance', 'copper_edge_clearance', 'silk_over_copper',
+                'copper_sliver', 'track_dangling', 'via_dangling', 'isolated_copper', 'solder_mask_bridge',
+                'shorting_items', 'npth_inside_courtyard', 'pth_inside_courtyard'}
+
 
 def drc(path, parity, out):
-    cmd = ['kicad-cli', 'pcb', 'drc', '--severity-error', '--format', 'json', '-o', out, path]
+    cmd = ['kicad-cli', 'pcb', 'drc', '--severity-error', '--severity-warning', '--format', 'json', '-o', out, path]
     if parity:
         cmd.insert(3, '--schematic-parity')
     subprocess.run(cmd, capture_output=True)
-    return json.load(open(out))
+    d = json.load(open(out))
+    d['violations'] = [v for v in d['violations'] if v.get('severity') == 'error' or v['type'] in FAB_WARNINGS]
+    return d
 
 
 def key(v):
