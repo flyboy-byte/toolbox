@@ -107,7 +107,7 @@ Shipped scripts (copied to the project's `checks/` at scaffold time; Python 3, n
 | --- | --- |
 | `kicad_check.py` | DRC (`drc BOARD.kicad_pcb`, with `--all-track-errors --refill-zones`) or ERC (`erc BOARD.kicad_sch`) through `kicad-cli`, error level by default, one-line count by type; SKIPPED without KiCad |
 | `run_all.py` | Runs every check in `checks/checks.json`, writes the checks table in `STATE.md` and `checks/last_run.json`. A check whose command isn't installed is SKIPPED, never passed; one whose last line starts FAIL fails even if it exits 0; one marked `"advisory"` may fail without blocking `release.py`. `--report DIR` (for a reviewer) writes there and leaves the designer's files alone |
-| `cpl_vs_board.py` | CPL positions and rotations against the `.kicad_pcb`; tested on a real board |
+| `cpl_vs_board.py` | CPL positions, rotations and sides against the `.kicad_pcb`, and a row for every SMD part not marked DNP, excluded or listed in an optional not-fitted CSV |
 | `gerber_outline.py` | Board size from the Edge_Cuts Gerber (arcs included) and a drawing with part positions to look at |
 | `pinmap.py` | `pinmap.csv` -> firmware `pins.h` / `pins.py`; checks headers are current, no pin used twice, every net is on the board |
 | `drift.py` | `record` after generating KiCad files; `check` lists footprints and nets the owner changed by hand |

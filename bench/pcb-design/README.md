@@ -12,4 +12,9 @@ Design and reasoning: [PIPELINE.md](PIPELINE.md).
 - Accept a change if its target case flips to pass, no earlier pass flips to fail, clean cases stay clean, and the text
   review in the pipeline doc passes.
 
+## Script tests
+
+`python3 bench/pcb-design/script-tests/test_scripts.py` checks that the skill's scripts fail on known defects and broken
+runs, and pass good input. No KiCad needed. Run it after changing anything in `skills/pcb-design/scripts/`.
+
 Known limits are stated in `results/`.

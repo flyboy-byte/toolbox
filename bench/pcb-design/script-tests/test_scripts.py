@@ -81,6 +81,34 @@ class KicadCheck(Case):
         self.fails(self.run_script('kicad_check.py', 'drc', 'b.kicad_pcb', STUB_CRASH='1'))
 
 
+class DrcVsBaseline(Case):
+    def go(self, report, base=None):
+        self.write('b.kicad_pcb', board())
+        self.write('orig.kicad_pcb', board())
+        return self.run_script('drc_vs_baseline.py', 'b.kicad_pcb', 'orig.kicad_pcb', STUB_REPORT=json.dumps(report),
+                               STUB_BASE=json.dumps(base or {'violations': []}))
+
+    @staticmethod
+    def item(type_, severity='error', what='Track on F.Cu'):
+        return {'type': type_, 'severity': severity, 'items': [{'description': what, 'pos': {'x': 1, 'y': 2}}]}
+
+    def test_baseline_error_is_subtracted(self):
+        v = self.item('clearance')
+        self.passes(self.go({'violations': [v]}, {'violations': [v]}))
+
+    def test_new_error_fails(self):
+        self.fails(self.go({'violations': [self.item('clearance')]}))
+
+    def test_cosmetic_warning_passes(self):
+        self.passes(self.go({'violations': [self.item('silk_overlap', 'warning')]}))
+
+    def test_drill_spacing_warning_fails(self):
+        self.fails(self.go({'violations': [self.item('hole_to_hole', 'warning')]}))
+
+    def test_board_not_matching_schematic_fails(self):
+        self.fails(self.go({'violations': [], 'schematic_parity': [self.item('net_conflict', 'warning', 'Pad 2 of R1')]}))
+
+
 class CplVsBoard(Case):
     def go(self, fps, rows, *extra):
         self.write('b.kicad_pcb', board(*fps))
