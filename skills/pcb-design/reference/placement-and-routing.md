@@ -33,7 +33,11 @@ Freerouting is a Java autorouter; if you have no many-core machine, see the fall
    boost hot loops (switch node on one layer with nothing under it, input
    cap GND right at the IC GND), USB D+/D-, the RF feed with its matching
    parts. Lay them as locked tracks so the router works around them.
-7. **Check the back side:** a routing test caught module GND vias sitting
+7. **Tie each bypass and feedback cap to its pin** in the placer, as a weighted two-pin net. Half-perimeter wire length
+   does not care where a cap sits inside a big net: one ended 6.1 mm from its pin `[reported: wideband carrier, 2026-10-23]`.
+8. **After every routing change, measure how close noisy nets run to sensitive ones** (spacing and parallel length).
+   DRC is clean at 0.3 mm alongside an analog output for 6.8 mm `[reported: wideband carrier, 2026-10-23]`.
+9. **Check the back side:** a routing test caught module GND vias sitting
    over a back-side battery tab, which would have shorted the cell.
    Programming-pad holes need a keep-out on the other side too.
 
