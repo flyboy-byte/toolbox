@@ -51,9 +51,13 @@ open-source project, an older revision) and the job is to add to it, not draw it
   power net with a via placed on its existing track next to the new parts, so neither depends on a route
   across a crowded area. Filter footprint pads with `IsOnCopperLayer()` in any clearance check: unnumbered
   paste apertures show up as obstacles otherwise.
-- Check the enclosure before growing the board (an STL's horizontal faces give floor and boss heights).
+- Ask the owner whether a case file in the repo is a limit at all before treating it as one: an upstream case STL, never
+  asked about, cost 33 routing runs on a board that was too small. If it is a limit,
+  check it before growing the board (an STL's horizontal faces give floor and boss heights).
   Bottom-side parts can keep a case fit, at the cost of JLC's second-side assembly.
 - Hide the LCSC field on footprints added by script (it is visible by default) and shrink reference text.
 - Judge the result against upstream's own DRC baseline, listing only the new violations: make that a
   check script (git-show the original, `kicad-cli pcb upgrade`, DRC both, subtract by type and item
   descriptions), not a procedure in prose.
+- Gate on that check, not on raw DRC: `drc_vs_baseline.py` goes in `checks.json`, and the raw DRC entry is dropped or
+  marked `"advisory"`. Otherwise the original board's own errors mean `release.py` can never pass.

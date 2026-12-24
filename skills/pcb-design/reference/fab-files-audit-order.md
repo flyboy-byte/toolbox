@@ -59,6 +59,10 @@ A verdict covers one commit. Write it as "ORDER at <sha>", and treat it as void 
 two review rounds said ORDER for a commit that six later copper commits had moved past `[reported: HV pulse board, 2026-12-10]`.
 `release.py` enforces this for the round in `AUDIT.md`; say it in every prose verdict too.
 
+Before any outside review, **clone the repo into a scratch folder and run every check there.** A fresh clone has no
+local branches you made, no ignored build outputs (a fab candidate, a bootloader object) and nothing `.gitignore`
+dropped, such as reviewers' raw output `[reported: wideband carrier, 2026-10-24]`.
+
 1. Write an audit hand-off: what the board is, the exact commit and files,
    what changed since the last audit, a prioritized check list (new
    circuits from first principles, power stages, layout of what moved, fab
@@ -83,7 +87,8 @@ two review rounds said ORDER for a commit that six later copper commits had move
    - three rules stated first: start without waiting, write up and commit after every task, and stop starting tasks
      with a quarter of the budget left;
    - for an agent with the repo: its own `git worktree` and branch (one ran in the designer's checkout and left it on
-     the review branch), and `run_all.py --report DIR`, so its runs don't rewrite `STATE.md` or tracked reports;
+     the review branch), and `run_all.py --report DIR`, so its runs don't rewrite `STATE.md` or tracked reports. Remove the
+     worktree once its findings are merged;
    - for a chat model with uploads only: one zip from `audit_pack.py`, with plain-text part and net lists exported
      from the board, because it can't open KiCad files.
    Each round, rewrite the task list for what changed and keep a check that the review docs agree with the repo
@@ -93,7 +98,13 @@ two review rounds said ORDER for a commit that six later copper commits had move
    because everything else leans on it. Outside reviews on the wideband carrier found two: a static stack-depth
    checker that "cut loops through indirect calls as artefacts" hid real recursion through a function pointer, and
    sim wrappers that checked "exit 0 and the numbers parse" passed a transient that had aborted part-way. Give every
-   checker a regression that feeds it the failure and must fail.
+   checker a regression that feeds it the failure and must fail. Test a check's exclusion list against the real names it
+   will see (a demangled `Thread(void*)` never matches `Thread`), and give a geometry metric a test that shuffles the
+   track order: the result must not change. A gap count that joined unrelated segments failed that `[reported: wideband carrier, 2026-10-23]`.
+   Weight samples by length and say which limits are heuristics.
+
+   **A design claim in a doc is checked against the board file**, not against what the generator meant to do: a doc said
+   a connector ground was tied at one point, and the board never did that `[reported: wideband carrier, 2026-10-23]`.
 3. Report format: ID, severity (BLOCKER = don't order / BUG = wrong but
    workable / RISK = could bite, with the condition / NOTE), location (file
    and line, or ref and coordinates), evidence in numbers, smallest fix.

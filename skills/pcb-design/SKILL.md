@@ -5,9 +5,9 @@ description: Design, lay out, autoroute, audit and order a custom PCB (printed c
 
 # PCB design with KiCad + JLCPCB
 
-Scope: KiCad + JLCPCB assembly. `reference/compliance-and-bringup.md` (US compliance, battery/cellular bring-up) applies only
-to radio, lithium or shipped products. For a one-off, a breakout board or perfboard is usually the better answer; say
-so before starting a layout.
+Scope: KiCad + JLCPCB assembly. `reference/compliance-and-bringup.md`: its first power-up steps apply to every
+board; its US compliance and battery/cellular notes only to radio, lithium or shipped products. For a one-off, a
+breakout board or perfboard is usually the better answer; say so before starting a layout.
 
 Evidence: claims here are the author's report from real boards. `[reported]` = their number, unverified; `[unchecked]`
 = web endpoint or price not re-checked (dated 2026-10-22); `[judgment]` = advice added here, not
@@ -170,6 +170,7 @@ Work through these in order; read the reference file when you reach the step.
 | Requirements interview, risk probes, bring-up tests | `reference/intent-capture.md` |
 | Pick parts, check 3D models, simulate analog stages, schematic as code | `reference/parts-and-schematic.md` |
 | Adding to an existing board (upstream project, older revision) | `reference/existing-board.md` |
+| Writing or changing the board's firmware | `reference/firmware.md` |
 | Fit check, placement, autoroute, 3D and mechanical checks | `reference/placement-and-routing.md` |
 | Dense board: zones drawn by the person, nesting fit check, zone-aware placer | `reference/zoned-placement.md` |
 | Fab files, rotation and pin-name checks, audit loop, JLC order | `reference/fab-files-audit-order.md` |

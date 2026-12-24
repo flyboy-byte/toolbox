@@ -27,7 +27,9 @@ The stages that take many tries (placement, routing, a simulation that won't set
    measurement a script in `checks/` the first time you do it by hand. A procedure kept in prose gets redone slightly
    differently every time.
 2. **One change per run.** Change one thing, regenerate, measure, and write a row in the attempt table:
-   `run | change | result`. Keep the failures: they stop the next session repeating them.
+   `run | change | result`. Keep the failures: they stop the next session repeating them. After any placement change,
+   check that earlier placement-specific fixes (a hand-added link, a keep-out) still apply: weighting one net moved the
+   whole placement and orphaned one.
 3. **Read the tool's own output before blaming the problem.** The placer's printout showed parts dropped 16 mm from
    where they belonged. Five routing runs had blamed "congestion". Freerouting's per-pass log showed it counting the
    existing board's spacing as violations. When a fix makes things worse, the cause is upstream of the fix.
@@ -39,6 +41,10 @@ The stages that take many tries (placement, routing, a simulation that won't set
    variations of the same approach fail, the approach is the problem.
 6. **A result that looks like a tool quirk can be a real defect.** "Zone to zone unconnected" was a ground pour piece
    holding the op-amp's ground pins and touching nothing else. Find out what an item is before dismissing it.
+7. **Read the called function before writing a finding about it.** A call that looked like a freeze forever had a 100 ms
+   timeout; the real effect was a slow output.
+8. **Stop only your own processes, by PID.** `pkill -f <script>` matches the shell that is running it. For a detached
+   job, wait on a DONE marker in its log, not on the launcher finishing.
 
 Commit at each real improvement (a lower count on the stage's own check), with the count in the message, so there is
 always a known-good state to return to and a regression is one `git checkout` away.

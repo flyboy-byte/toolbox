@@ -7,16 +7,32 @@ BASELINE is a .kicad_pcb file or `git:<ref>:<path>` (e.g. `git:master:hardware/b
 board is in). Use it when extending an existing board: the original's own errors are subtracted by (type, sorted item
 descriptions), so only what your changes added shows. Both boards are upgraded to the installed KiCad first. Exit 0
 only with no new violations and nothing unconnected. Needs kicad-cli. `[reported: wideband carrier, 2026-10-23]`
+
+Errors count, and so do the warning types in FAB_WARNINGS: KiCad rates them warnings by default, but the fab or the
+board cares. An errors-only comparison hid two vias drilled into each other (hole_to_hole) behind "0 new" for a dozen
+runs. `[reported: wideband carrier, 2026-10-24]`
+
+The board is also checked against its schematic (the .kicad_sch beside it): a missing or extra footprint or a pad on
+the wrong net counts as a new violation, whatever its severity. The baseline has no parity run.
 """
 import json, os, subprocess, sys, tempfile
 
+FAB_WARNINGS = {'hole_to_hole', 'holes_co_located', 'hole_clearance', 'drill_out_of_range', 'annular_width',
+                'via_diameter', 'track_width', 'clearance', 'copper_edge_clearance', 'silk_over_copper',
+                'copper_sliver', 'track_dangling', 'via_dangling', 'isolated_copper', 'solder_mask_bridge',
+                'shorting_items', 'npth_inside_courtyard', 'pth_inside_courtyard'}
+PARITY = {'net_conflict', 'missing_footprint', 'extra_footprint', 'duplicate_footprints'}
+
 
 def drc(path, parity, out):
-    cmd = ['kicad-cli', 'pcb', 'drc', '--severity-error', '--format', 'json', '-o', out, path]
+    cmd = ['kicad-cli', 'pcb', 'drc', '--all-track-errors', '--severity-error', '--severity-warning',
+           '--format', 'json', '-o', out, path]
     if parity:
         cmd.insert(3, '--schematic-parity')
     subprocess.run(cmd, capture_output=True)
-    return json.load(open(out))
+    d = json.load(open(out))
+    d['violations'] = [v for v in d['violations'] if v.get('severity') == 'error' or v['type'] in FAB_WARNINGS]
+    return d
 
 
 def key(v):
@@ -41,7 +57,7 @@ def main():
         subprocess.run(['kicad-cli', 'pcb', 'upgrade', base], capture_output=True)
         b = [key(v) for v in drc(base, False, os.path.join(td, 'b.json'))['violations']]
         cur = drc(board, True, os.path.join(td, 'c.json'))
-    new = []
+    new = [key(v) for v in cur.get('schematic_parity', []) if v['type'] in PARITY]
     for v in cur['violations']:
         k = key(v)
         if k in b:
