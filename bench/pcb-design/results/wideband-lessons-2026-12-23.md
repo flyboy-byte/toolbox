@@ -10,6 +10,7 @@ Change under test: the wideband carrier's not-yet-ported lessons (prose in `skil
 | same as baseline | exit 0 | exit 0 |
 | adds a `hole_to_hole` warning | exit 0 (missed) | exit 1, 1 new violation |
 | adds a `lib_footprint_issues` warning | exit 0 | exit 0 |
+| adds a `net_conflict` schematic parity item (added before merge) | exit 0 (missed) | exit 1, 1 new violation |
 
 Not run on a real KiCad board (KiCad was not installed). The violation type names other than `hole_to_hole`,
 `silk_over_copper` and `copper_edge_clearance` are not checked against a KiCad run here.
