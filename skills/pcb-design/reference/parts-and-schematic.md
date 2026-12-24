@@ -5,7 +5,8 @@ Numbers and tool details here are `[reported]` by the skill's author from their 
 
 ## Parts from the JLC / LCSC catalog
 
-**LCSC** is the distributor whose stock JLC assembles from. **EasyEDA**
+**LCSC** is the distributor behind JLC's parts, but its warehouse stock is not JLC's assembly stock (one op-amp: 112 at
+LCSC, 219,277 at JLC `[reported: wideband carrier, 2026-10-24]`): check the number for the service you order. **EasyEDA**
 (same company group) hosts the symbol, footprint and 3D model that JLC
 uses to place each LCSC part. Useful sources:
 
@@ -52,6 +53,8 @@ Choosing parts:
   screw block was 5.56 mm wide per 2-pole block, so eleven didn't fit the
   row; a different maker's block was exactly 5.08. Measure the STEP, don't
   trust the listing.
+- When the order includes a second board (an upstream module, say), check its BOM too: two of one upstream module's
+  parts were out of stock `[reported: wideband carrier, 2026-10-24]`.
 - Recheck stock on order day, live, not from a search snapshot: every stock figure carries the date it was read,
   and one more than a few days old is re-read before release. A charger picked from a 12-day-old snapshot had 3
   left `[reported: HV pulse board, 2026-12-08]`. Modems, SIM sockets and supervisors run thin.
@@ -115,6 +118,17 @@ the whole freewheel current: 262 A peak, and the full store energy with an open 
 one row per part with each stress in a normal and a fault state against its rating, with the working written beside
 it, and fails any fitted part that has no row. Probe every part's current in the sim, not only the nodes the design
 is about.
+
+Before calling something a protection, work these through `[reported: wideband carrier, 2026-10-23 to 25]`:
+
+- **A series resistor limits current; it does not clamp a rail.** Count what gets injected into a rail when the board is
+  unpowered and compare it with what the parts on that rail are guaranteed to sink. Take which parts load the rail
+  from the netlist (an op-amp supplied from another net is not a load on this one).
+- **Trim cannot recover a saturated output.** Budget full scale with the worst load and tolerances before claiming that
+  calibration will take care of the error.
+- **Check every "default state" claim against every driver of that node**, including the MCU's internal pulls, in the
+  bootloader as well as the application. A 100k pull-down meant to hold an output at 0 V lost to the pin's internal
+  pull-up, and the output sat at full scale through the bootloader.
 
 On a clamped rail `[reported: wideband carrier, 2026-10-25]`: Parts between a TVS-protected rail and a clamp (a series resistor into a zener, say) see the TVS's **clamping**
 voltage for the whole surge, not the nominal rail: for an automotive load dump that is tens of volts for about
