@@ -42,90 +42,31 @@ asking. The care is privacy: server, host, login or credential details go inside
 markers, and if `publish.sh` refuses, mark the line private rather than forcing it through.
 
 
-## How these repos are organized
+## How to work (Logan, 2026-12-25)
 
-Not every project has every file. When one exists, this is the role it plays — and the roles are
-kept **separate on purpose**, so each can be read alone.
+Projects here kept drowning in decisions, enforced files, assumptions and piles of tests. Don't rebuild that.
 
-| File | Role |
-| --- | --- |
-| `CLAUDE.md` | Orientation, commands, architecture. Deliberately a **pointer**, not a copy — where deeper docs exist it says so and stops. |
-| `AGENTS.md` | Authoritative design/safety/constraint doc, model-agnostic. Where it exists (`jesse-project`, `moomoo`, `afk-host`, `portfolio/agents.md`) it outranks `CLAUDE.md`. |
-| `CONTEXT.md` | Durable orientation: what this is, what it explicitly does *not* control, direction of travel. |
-| `PLAN.md` | Living state document — current reality, not a task list. Sometimes local/gitignored (`afk-host`). |
-| `DECISIONS.md` | Numbered `D-00N` log of *why*, separated from `PLAN.md`'s narrative. |
-| `WORKFLOW.md` | Operational runbook — environment split, deploy flow, kill switches. |
-| `FRAMEWORK.md` | Phase-gated status tracker for exploratory/business packets (`makecom`, `moomoo/docs/expansions`). |
-| `docs/` | The deep detail `CLAUDE.md` points at — `ARCHITECTURE.md`, `PROJECT_MAP.md`, evaluation criteria, graveyards, ledgers. |
+- **Engineer first.** Read the code, reason to the cause, make the change. A test confirms an answer; it isn't how you find one.
+- **Decide.** Pick the sensible option, do it, mention it. Ask only for money, deleting, publishing somewhere new, overwriting Logan's
+  edits, or a real fork in direction.
+- **Spend effort where it matters.** Hours on a cosmetic bug nobody hits is wasted. If something stops paying off, drop it and say so.
+- **Finish things.** Work ends shipped or dropped, not in another plan. Keep going through steps that can be undone.
+- **Talk short and plain,** result first. Logan should always know where the project stands without reading a file.
+- Don't answer a complaint about overhead with new rules, limits or trackers.
 
-`moomoo` is the fullest expression of this; `trans` and `afk-host` are good smaller examples.
+## Project files
 
-**The precedence rule, stated in `moomoo/CLAUDE.md` and worth generalizing:** if `CLAUDE.md`
-conflicts with the docs it points to, *the docs win* — update the pointer, don't paste the detail
-back up into `CLAUDE.md`.
-
-## Resuming without re-deriving
-
-These repos are written so a cold session can pick up mid-thread. What that looks like in practice:
-
-- **A status line at the top of the state doc, with an absolute date** — `Status: Deployed and live
-  (2026-07-16)`, `Last updated 2026-08-07`, `Last verified: 2026-08-06`. Absolute dates throughout,
-  never "recently" or "last week".
-- **Explicit do-not-re-ask sections.** `trans/PLAN.md` has "Decisions already made with the user (do
-  not re-ask)". `moomoo/CLAUDE.md` has "Where the real state lives (read these, not your memory of
-  past sessions)". Treat both literally.
-- **Completed work is struck through, not deleted** — `~~Option 1~~ — DONE (2026-07-12)` with a note
-  on what shipped. History stays visible.
-- **Explicit "not yet done" carve-outs**, including the unglamorous ones (`trans/PLAN.md` records
-  that the live VPS still runs the pre-pivot build and names the file to delete on deploy).
-- **Nothing is lost.** `moomoo/docs/strategy_graveyard.md` keeps every tested, abandoned, and parked
-  idea with its data and reasoning — stated purpose: *"keeps sessions context-efficient by recording
-  the 'why' behind every decision."* Dead ends are recorded so they aren't re-explored.
-- Session IDs get pinned to disk for literal resumption (`afk-host/claude-resume.sh`, `RESUME.md`).
-- **A paste-back at every compaction.** When context runs out — `/compact`, a summary turn, or
-  anything that looks like the end of a long session — offer a resume block Logan can paste into a
-  fresh session, without being asked. Keep it to one fenced block he can copy whole, and write it
-  for a session that knows nothing: which doc to read first, what to verify rather than assume
-  (`git status`, the live version, the test command), any sync step that has to happen before
-  reading data, what shipped this session and where it is live, open threads, and an explicit
-  **do-not-re-raise** list. Lead with whatever would waste the most time if rediscovered. The
-  durable version of this belongs in the state doc; the paste-back is the short path back in.
-- **A handoff file for long, dense sessions** — `HANDOFF.md` next to the state doc, written alongside
-  the paste-back when a cold session would otherwise re-derive a lot (a run of attempts, hard-won tool
-  quirks, a half-finished change). It sits between memory and the transcript: what's in progress, the
-  attempts and their results, the last raw output (not only my reading of it), next steps. Replaced
-  each time, not appended. Short sessions don't need one. Example: `wideband-work/work/HANDOFF.md`.
-- **Saving the day at a natural stopping point** in long work: commit the best state, refresh the
-  state doc (and handoff, if warranted), note lessons, offer the paste-back.
-- **Autonomy on "keep going"** — Logan prefers I work through reversible steps without stopping to
-  report each one, noting open questions and the default I picked in the state doc. Stop for money,
-  deleting things, overwriting his edits, or publishing.
+- **One status page** (`docs/STATUS.md` or `PLAN.md`): what's done, what's next, what waits on whom, with an absolute date. For a project
+  with several tracks: done, upstream's state, our contribution, goal, one column each.
+- **`AGENTS.md`**: a few principles and only the limits that can't be undone. **`CLAUDE.md`**: commands and where things are.
+- One home per fact; link instead of copying. Change a line in place, don't append a diary. Old material goes to `docs/archive/`.
+- Projects that already have more than this (`moomoo` and others) keep their own system: follow what's there, but don't copy it elsewhere.
+- When a long session ends or is compacted, update the status page and give Logan one short block to paste into a new session.
 
 ## Compact instructions
 
 Keep: what a fix taught us (how the parts fit, `file:line`, what's fragile), decisions and why, what was tried and failed,
 what's still unverified, and the next step. Drop: raw command output and file contents that can be reopened.
-
-## How iteration is structured
-
-The planning approach here has a specific shape, and it's the part worth matching:
-
-- **Attempt logs with outcomes.** `drag-tree/PLAN.md` tables A1–A6 as `attempt → fix → result`, then
-  separates out the root causes that were actually resolved. Hypotheses in `moomoo` carry verdicts
-  (`TESTED 2026-07-23, NULL` / `ACTIONABLE FINDING`) including the null results.
-- **Pre-registration and the knob freeze.** `moomoo/docs/evaluation_criteria.md` fixes *in advance*
-  what results would change the conclusion, "so outcomes can't be rationalized after the fact."
-  Changing a gate later requires writing down why, with the date. Don't quietly retune past a gate.
-- **Phase gates with real exit conditions.** From `makecom/FRAMEWORK.md`: "you don't move to the next
-  phase by writing more docs, you move by doing the thing the gate actually requires." Writing more
-  documentation is not progress through a gate.
-- **Independent, pick-any-order options.** `moomoo/docs/expand_plan.md`: each option carries "enough
-  detail to go straight to implementation without re-researching," and none block the others.
-- **Claims are tagged by evidence strength** in research work — `playbat/docs/ledger.md` marks every
-  claim `DOCUMENTED` / `REPORTED` / `INFERRED` / `UNKNOWN`. Don't launder inference into fact.
-- **Cross-model audits are a deliberate step.** `codex.md`, `CODEX.md`, `moomoo/docs/codex-grand-audit-*`
-  and `docs/deep/` hold ChatGPT/Codex/Claude outputs on the same question, kept as separate artifacts
-  rather than merged. Findings from another model are input to verify, not fact.
 
 ## Scope fences
 
