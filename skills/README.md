@@ -27,8 +27,8 @@ skills/<name>/
 
 - **Nothing personal.** No user names, home paths, hostnames, keys or saved preferences. A skill that remembers
   things keeps them on the user's machine (pkgfilter uses `~/.config/pkgfilter/prefs.json`), never in this folder.
-- **One source of truth.** The copy in `~/.claude/skills/<name>/` is the one in use. Change it there, then bring
-  this folder up to date (by hand, or with the skill's own publish script if it has one).
+- **One source of truth.** The copy here is the live one when a skill is installed with `install.py`: edit it here, commit, done. Codex and
+  Gemini use the same files, so write "the agent" and paths relative to the skill folder.
 - Add a row to the **Skills** table in the root `README.md`.
 
 ## Publishing from the installed copy (optional)

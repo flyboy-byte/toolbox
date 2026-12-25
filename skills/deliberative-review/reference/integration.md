@@ -26,7 +26,7 @@ Ask the owner for practical knowledge or consequential choices when useful. Pref
 | cold-read | Test what a fresh agent understands | Useful for initial independent evidence; not required every round |
 | design-review | Owner learns and shapes a subsystem | Use when the conversation narrows to an engineering choice; preserve open-ended reasoning while exploring intent |
 | docs-pass | Documentation maintenance | Invoke only if requested after review; don't treat discussion as an automatic docs task |
-| plan-scaffolding | Establish gates and evidence queues | Use if a new project or plan is actually requested; don't advance a gate on discussion alone |
+| project-plan | One status page and the next step | Use if a new project or plan is actually requested |
 | pcb-design / domain-specific skills | Engineering and formal verification workflow | Deliberation can shape requirements; does not replace review, measurement, release or safety requirements |
 | oss-contribute | External contributions | Use for approved upstream actions; peer agreement is not authority to publish |
 | ApolloOffice or other agent orchestration | Execute scoped, authorized work | Provide a concise brief after an actual implementation decision; no automatic dispatch from a peer assessment |

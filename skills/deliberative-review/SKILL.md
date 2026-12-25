@@ -59,4 +59,4 @@ No document is required for a successful review. If the owner wants durable reas
 
 ## Related workflows
 
-Use `reference/integration.md` to fit this skill alongside existing design-review, cold-read, plan-scaffolding, specialist engineering and audit skills. Use `examples/worked-exchange.md` as an illustration, not a template to copy verbatim. `evals/cases.md` contains optional behavioral checks for comparing models or skill revisions.
+Use `reference/integration.md` to fit this skill alongside existing design-review, cold-read, project-plan, specialist engineering and audit skills. Use `examples/worked-exchange.md` as an illustration, not a template to copy verbatim. `evals/cases.md` contains optional behavioral checks for comparing models or skill revisions.
