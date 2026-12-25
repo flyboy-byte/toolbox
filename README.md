@@ -42,7 +42,9 @@ task calls for them. Each one is self-contained, with a README for people.
 | [**youtube-context**](skills/youtube-context/) | Turns a YouTube video into a timestamped transcript with chapters that Claude can read and cite, or searches YouTube for videos on a topic. Captions only, no API key, nothing but `yt-dlp` needed. | Tried on a few videos, 2026-12-02 |
 | [**deliberative-review**](skills/deliberative-review/) | Independent reasoning between AI agents with the owner relaying: one builds, another challenges its direction. Keeps who-said-what straight (owner decisions vs leanings vs a peer's proposal), treats a pasted review as input, never as permission, and stops when the exchange stops producing anything new. Works through a plain chat as the reviewer. | A Fencecraft pulse-board discussion, ChatGPT and Claude, 2026-12-08 |
 | [**big-picture**](skills/big-picture/) | A short top-down rundown of where a project stands: verdict, map, biggest risk, next step, in about 20 lines. | My own projects |
-| [**decision-slideshow**](skills/decision-slideshow/) | Turns several open decisions into a tap-through page with pictures of the options; later slides adapt to earlier picks. | My own projects |
+| [**local-artifact**](skills/local-artifact/) | Artifact-style pages on your own computer: one Python file opens the browser on a Markdown or HTML page, or a tap-through decision slideshow that hands the picks back. Nothing is uploaded. | My own projects |
+| [**i-have-adhd**](skills/i-have-adhd/) | Replies shaped for a reader with ADHD: answer first, short, one next step. [ayghri's skill](https://github.com/ayghri/i-have-adhd) (MIT) with a reminder on every message, so it doesn't fade in a long session. | Always on, on my laptop |
+| [**mobile-linux**](https://github.com/flyboy-byte/pixel-linux-research/tree/main/skills/mobile-linux) | Linux on Android phones: how the parts fit together, where bugs hide, flashing safely, getting a fix merged. Lives in its own repo. | A Pixel 7a with Omamobile |
 
 <table>
   <tr>
@@ -63,6 +65,9 @@ task calls for them. Each one is self-contained, with a README for people.
 git clone https://github.com/flyboy-byte/toolbox.git
 cp -r toolbox/skills/<name> ~/.claude/skills/
 ```
+
+For `local-artifact` and `i-have-adhd`, `python3 toolbox/skills/install.py <name>` links the skill for Claude Code, Codex and Gemini
+and adds its hooks.
 
 Then ask Claude for the thing the skill does ("design a PCB", "get this app on F-Droid"); it picks the skill up from
 its description. How a skill folder is laid out and how to add one: [`skills/README.md`](skills/README.md).

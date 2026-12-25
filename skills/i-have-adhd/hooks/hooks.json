@@ -1,0 +1,7 @@
+{
+  "claude": {
+    "SessionStart": {"command": "hooks/adhd.py"},
+    "UserPromptSubmit": {"command": "hooks/adhd.py"}
+  },
+  "codex": {"UserPromptSubmit": {"command": "hooks/adhd.py"}}
+}

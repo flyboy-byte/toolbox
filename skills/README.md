@@ -7,6 +7,9 @@
 cp -r skills/<name> ~/.claude/skills/
 ```
 
+`install.py NAME...` links a skill instead, for Claude Code, Codex and Gemini at once, and adds the hooks named in its
+`hooks/hooks.json`. A linked skill is edited here and is live at once.
+
 ## Layout of a skill folder
 
 ```

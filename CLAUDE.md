@@ -40,7 +40,8 @@ There is no build, lint or test suite at the repo root. Each skill and tool is r
 ## Conventions
 
 - MIT (root `LICENSE`) unless a folder has its own `LICENSE`. `linux/vfs0090-rhel/` is LGPL-2.1-or-later; keep it so.
-  `skills/pcb-design/LICENSE` is MIT under the original author (sidewinderzz); keep that notice.
+  `skills/pcb-design/LICENSE` is MIT under the original author (sidewinderzz); keep that notice. The same for
+  `skills/i-have-adhd/LICENSE` (ayghri).
 - The repo is public: no secrets, personal paths, hostnames or saved preferences in `skills/`. Dotfiles may contain the
   owner's paths; they are one machine's setup.
 - The live copy of a skill is in `~/.claude/skills/<name>/`. Edit there and publish back (see `skills/README.md`), or

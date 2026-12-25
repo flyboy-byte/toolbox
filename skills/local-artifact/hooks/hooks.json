@@ -1,0 +1,7 @@
+{
+  "claude": {
+    "UserPromptSubmit": {"command": "hooks/local-artifact.py"},
+    "PreToolUse": {"command": "hooks/local-artifact.py", "matcher": "Artifact|mcp__claude-artifacts__(publish_files|publish_version|create_from_type)"}
+  },
+  "codex": {"UserPromptSubmit": {"command": "hooks/local-artifact.py"}}
+}
