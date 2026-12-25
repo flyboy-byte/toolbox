@@ -30,7 +30,7 @@ try:
         if off.exists() and re.search(r"\badhd\b", prompt, re.I):
             off.unlink()
         if not off.exists():
-            line = "[adhd mode] Answer or next action first. Short, plain words, at most 5 list items, one question at most. Say where things stand. No preamble, recap or closer."
+            line = "ADHD mode: Answer or next action first. Short, plain words, at most 5 list items, one question at most. Say where things stand. No preamble, recap or closer."
             if re.search(r"too (long|much|complicated)|hard to read|over.?complicat|wall of text|confus|lost|tl;?dr|shorter|simpler|\badhd\b", prompt, re.I):
                 line += " They are telling you it is too much: cut this reply to half of what you planned."
             print(line)
