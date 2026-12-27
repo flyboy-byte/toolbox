@@ -13,22 +13,21 @@ Tone: quiet, grounded, practical, human, assured, slightly nostalgic. More works
 
 Keep contemporary usability: fast interaction, responsive layout, accessible semantics, meaningful feedback, undo where appropriate, keyboard and touch support, and reliable states. Do not make the interface inefficient to make it look old.
 
-## Choose the degree of modernity
+## Approved starting variants
 
-Select one point on the continuum with the user or infer from the product and say which. Do not mix all five styles in one screen. See [recipe](reference/recipe.md) for tokens and patterns.
+These four variants share the same paper-and-ink foundation. Start from one or combine a few compatible details deliberately, not a wholesale mixture. Compare the same content before choosing. See [the Field Notes demo](examples/field-notes/index.html) and its [reusable CSS](examples/field-notes/theme.css). These are the visual reference for the recipe, not mandatory layouts.
 
-- **1 — Letterpress:** nearly a printed book or document. Serif, generous reading measure, fine rules, restrained folios and red editorial accents; almost no visible chrome.
-- **2 — Field ledger:** paper, heavy ink, ruled entries, substantial square controls, clear numeric hierarchy, sparse color. Default for practical data-entry and recordkeeping.
-- **3 — Analog arcade:** structured grids, ink-filled active states, sturdy key-like controls, tabular figures, occasional muted signal color. Fast, direct and tactile, not a video game skin.
-- **4 — Heritage modern:** cleaner spacing, restrained sans alongside serif, lighter lines, compact navigation, modern responsive layouts and small intentional motion.
-- **5 — Modern editorial:** contemporary information architecture and controls with antique typography, a measured color system and print-like composition. Still recognizably related; not generic SaaS.
+- **Original language:** the anchor. Cream paper, serif words, dark ink, a double title rule, strong outlined/filled tabs, clear ruled entries and square-ish buttons.
+- **Print refined:** the more antique variation. Warm vellum, centered book-like title, fine lines, lighter serif titles, italic secondary text, discreet navigation, prominent footer action.
+- **Workshop retro:** a practical analog/arcade twist. Dark header, sturdy amber key-like action, joined tabs, ruled shaded section bands, tabular indexing and small, purposeful depth.
+- **Modern heritage:** the more contemporary variation. Bright warm paper, restrained radius, clean tabs and mixed serif/sans roles with less visible chrome.
 
-The continuum is about composition, density, affordances and interaction chrome, not just saturation. An older-looking reader may be more spacious than a newer-looking dashboard. Select domain-appropriate patterns; no requirement that every app use cream paper, serif text everywhere or the same components.
+These are a family, not a ranked scale. Preserve the same underlying information and interaction. Make the changes in composition, affordances, typography and rhythm — not just saturation. The demo is an example in CSS/HTML/JavaScript; translate the same semantic tokens and component hierarchy to the target app's own stack. Keep the user in the visual decision loop: present a representative render before choosing or extending variants unless the user already chose one. Refine through actual use.
 
 ## Workflow
 
 1. Read the app's design intent, theme tokens, existing components and representative screens. Obtain a render or screenshots when possible. Distinguish observed UI from code-based inference; preserve functionality and distinctive domain-specific visuals.
-2. Identify the primary user, task, environment (sunlight, night, desktop, one-handed phone) and reading/entry frequency. State the target style level and desired change in one sentence. If asked to explore, compare two genuinely different levels on the same screen before applying broadly.
+2. Identify the primary user, task, environment (sunlight, night, desktop, one-handed phone) and reading/entry frequency. State the target variant and desired change in one sentence. If asked to explore, compare distinct variations on the same representative screen before applying broadly; obtain the owner's approval before finalizing a new theme.
 3. Design the hierarchy before choosing color: primary action, essential data, supporting context, navigation. Remove redundant button rows, headings, badges and card containers. Give each screen one obvious job, without hiding frequently used actions.
 4. Select a palette and type roles; define shared semantic tokens and components. Reuse existing abstractions where sensible. Use a single coherent interaction grammar: filled primary/selected action, outlined secondary, text link for tertiary; keep destructive actions semantically distinct.
 5. Build one representative vertical slice including navigation, list/reading screen, edit form, confirmation and empty/error state. Prefer framework-native semantics with custom visuals over reimplementing controls irresponsibly. Do not change data, navigation behavior or product scope without reason.
@@ -37,7 +36,7 @@ The continuum is about composition, density, affordances and interaction chrome,
 
 ## Non-negotiables
 
-- Use the surface, typographic hierarchy, spacing and rules as the main design material. Start flat. Only add depth, texture or animation if it conveys a useful affordance or state and fits the chosen level.
+- Use the surface, typographic hierarchy, spacing and rules as the main design material. Start flat. Only add depth, texture or animation if it conveys a useful affordance or state and fits the chosen variant.
 - Avoid generic floating card grids, pill-everything, glass, gratuitous shadows, gradient blobs, oversized hero banners, fake aging, distressed fonts, blackletter body text, and decorative filigree. Avoid arbitrary retro icons or artificial scanlines.
 - Use distinct roles for headings, long reading, labels and numerals; align comparable data. Use period-inspired ornaments only if they serve a clear navigational/editorial purpose.
 - Maintain accessible contrast and focus; never encode meaning solely in color. Honor system text size, reduced motion and native platform navigation. Use generous targets for frequent actions.

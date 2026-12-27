@@ -1,6 +1,6 @@
 # UI recipe
 
-Use this as a starting point, not a universal mandatory theme.
+Use this as a starting point, not a universal mandatory theme. The four approved preview variants are the reference; this recipe supports adapting them to a real app rather than freezing every measurement.
 
 ## Tokens: example Paper & Ink
 
@@ -18,6 +18,17 @@ Use this as a starting point, not a universal mandatory theme.
 Night example: background #1B1611, ink #E8DCC3, secondary #B5A586, rule #574A36, accent #D98A6C. Verify contrast for each actual foreground/background pair; rules may be intentionally low contrast if purely decorative. Use brighter boundaries for interactive elements. Keep domain colors (e.g., real-world tag colors or signal states) distinct from theme accents. Other valid families: vellum, cool blueprint, forest, mustard, neutral white. Avoid forcing warm paper in every domain.
 
 Use semantic names rather than literal colors in screens. Let user/system theme choices override defaults where appropriate.
+
+## Approved visual family
+
+| Variant | Paper | Ink | Accent | Composition |
+|---|---|---|---|---|
+| Original language | #FBF5E6 | #2A2118 | #8C2F1B | Double rule, filled/outlined tabs, ruled entries |
+| Print refined | #F3E8D2 | #272218 | #883C2D | Centered title, quieter tabs, italic secondary type |
+| Workshop retro | #E9DFC7 | #302C23 | #7D381F | Dark masthead, amber key, segmented navigation, indexed rows |
+| Modern heritage | #F7F3E9 | #28241D | #814B34 | Restrained radius, serif titles and sans controls, lighter rules |
+
+Open [the Field Notes example](../examples/field-notes/index.html) locally and change the theme selector. The shared [theme stylesheet](../examples/field-notes/theme.css) contains concrete tokens and components for all four variants; it is deliberately scoped to the example's app container. Use the example as a visual starting template, not a drop-in production framework. For native stacks, recreate the color roles and component treatments. For web, adapt the stylesheet to your own markup and test it.
 
 ## Typography and rhythm
 
@@ -72,4 +83,4 @@ For a redesign, capture representative before/after screens at matching sizes an
 
 ## Deliverable
 
-For a new project, implement a concise local design document plus token/component layer. For an existing project, update its own design guidance and existing theme abstractions rather than importing a parallel system. Include only changes needed for the requested scope. Leave the user with chosen style level, core grammar, tested screens/states, and known limitations.
+For a new project, implement a concise local design document plus token/component layer. For an existing project, update its own design guidance and existing theme abstractions rather than importing a parallel system. Include only changes needed for the requested scope. Leave the user with chosen variant, core grammar, tested screens/states, and known limitations.

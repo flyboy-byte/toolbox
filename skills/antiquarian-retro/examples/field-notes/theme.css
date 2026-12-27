@@ -1,0 +1,109 @@
+/* Antiquarian Retro — reusable paper-and-ink theme tokens and component recipe.
+   Scope all rules to .ar-app. Use one of the four data-theme values. */
+.ar-app {
+  --paper:#fbf5e6; --ink:#2a2118; --soft:#5a4c3a; --line:#bba77f;
+  --accent:#8c2f1b; --fill:#efe6cc; --face:Georgia,'Times New Roman',serif;
+  --utility:Georgia,'Times New Roman',serif;
+  box-sizing:border-box; background:var(--paper); color:var(--ink);
+  font:16px/1.35 var(--face); border:1px solid var(--line); border-radius:5px;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.ar-app * {box-sizing:border-box}
+.ar-app button,.ar-app input {font:inherit;color:inherit}
+.ar-app button {background:transparent;border:0;text-align:left;cursor:pointer}
+.ar-app button:focus-visible,.ar-app input:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.ar-app .ar-header {margin:0 19px;padding:24px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:4px double var(--soft)}
+.ar-app .ar-header h1 {font:700 32px/1.1 var(--face);margin:3px 0 0;letter-spacing:-.7px}
+.ar-app .ar-kicker {font:13px/1.2 var(--utility);color:var(--soft)}
+.ar-app .ar-new {border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 12px;border-radius:4px;font-weight:700;white-space:nowrap;min-height:44px}
+.ar-app .ar-tabs {display:flex;gap:8px;padding:14px 19px 0}
+.ar-app .ar-tabs button {flex:1;min-height:46px;text-align:center;border:2px solid var(--ink);border-radius:4px;font-weight:700}
+.ar-app .ar-tabs button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.ar-app .ar-content {padding:8px 19px 12px;flex:1}
+.ar-app .ar-group {margin-top:17px}
+.ar-app .ar-date {color:var(--accent);font:700 13px/1.3 var(--utility);letter-spacing:1.1px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.ar-app .ar-entry {display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);min-height:76px}
+.ar-app .ar-open {flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 0}
+.ar-app .ar-text {flex:1;min-width:0}
+.ar-app .ar-title {display:block;font:700 20px/1.2 var(--face);overflow-wrap:anywhere}
+.ar-app .ar-note {display:block;font:15px/1.35 var(--face);color:var(--soft);margin-top:4px;overflow-wrap:anywhere}
+.ar-app .ar-mark {font:17px/1 var(--utility);color:var(--soft)}
+.ar-app .ar-star {min-width:44px;min-height:44px;font:22px var(--face);color:var(--accent);text-align:center;padding:0}
+.ar-app .ar-index {display:none;flex-shrink:0}
+.ar-app .ar-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 19px 16px;border-top:1px solid var(--line);color:var(--soft);font:14px var(--utility)}
+.ar-app .ar-footer button {text-decoration:underline;min-height:44px;font-weight:700;display:none}
+
+/* Print refined */
+.ar-app[data-theme="print-refined"] {--paper:#f3e8d2;--ink:#272218;--soft:#675a45;--line:#b8a78b;--accent:#883c2d;--fill:#e8d8b9;--face:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--utility:Georgia,serif;border-radius:0}
+.ar-app[data-theme="print-refined"] .ar-header {margin:0 24px;display:block;padding:24px 0 16px;position:relative;border-bottom:1px solid var(--ink);text-align:center}
+.ar-app[data-theme="print-refined"] .ar-kicker {text-transform:uppercase;letter-spacing:2.8px;font-size:11px}
+.ar-app[data-theme="print-refined"] .ar-header h1 {font-size:41px;font-weight:400;letter-spacing:-1.8px;margin:6px 0 10px}
+.ar-app[data-theme="print-refined"] .ar-new {display:none}
+.ar-app[data-theme="print-refined"] .ar-tabs {padding:0 24px;gap:20px;border:0;justify-content:center}
+.ar-app[data-theme="print-refined"] .ar-tabs button {flex:0 1 auto;padding:10px 7px;border:0;border-radius:0;color:var(--soft);font-weight:400;min-height:46px}
+.ar-app[data-theme="print-refined"] .ar-tabs button[aria-pressed=true] {background:transparent;border-bottom:2px solid var(--accent);color:var(--accent);font-weight:700}
+.ar-app[data-theme="print-refined"] .ar-content {padding:5px 24px 10px}
+.ar-app[data-theme="print-refined"] .ar-group {margin-top:16px}
+.ar-app[data-theme="print-refined"] .ar-date {font-size:12px;letter-spacing:1.5px}
+.ar-app[data-theme="print-refined"] .ar-date::after {content:'';flex:1;border-top:1px solid var(--line)}
+.ar-app[data-theme="print-refined"] .ar-entry {border-bottom:0;min-height:77px;gap:5px}
+.ar-app[data-theme="print-refined"] .ar-entry+.ar-entry {border-top:1px solid var(--line)}
+.ar-app[data-theme="print-refined"] .ar-title {font-size:21px;font-weight:400}
+.ar-app[data-theme="print-refined"] .ar-note {font-style:italic}
+.ar-app[data-theme="print-refined"] .ar-mark {display:none}
+.ar-app[data-theme="print-refined"] .ar-footer {margin:0 24px;padding:10px 0 16px;border-top:3px double var(--ink)}
+.ar-app[data-theme="print-refined"] .ar-footer button {display:block;background:var(--ink);color:var(--paper);padding:10px 14px;text-decoration:none;border-radius:0}
+
+/* Workshop retro */
+.ar-app[data-theme="workshop-retro"] {--paper:#e9dfc7;--ink:#302c23;--soft:#655c4a;--line:#a99d80;--accent:#7d381f;--fill:#d9c9a8;--face:Georgia,'Times New Roman',serif;--utility:'Courier New',monospace;border-radius:0;border:2px solid var(--ink)}
+.ar-app[data-theme="workshop-retro"] .ar-header {margin:0;background:var(--ink);color:var(--paper);padding:18px 17px;border:0}
+.ar-app[data-theme="workshop-retro"] .ar-header h1 {font-size:30px;font-weight:700;letter-spacing:-.5px}
+.ar-app[data-theme="workshop-retro"] .ar-kicker {color:#e2d1ae;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.ar-app[data-theme="workshop-retro"] .ar-new {border:1px solid var(--paper);background:#e0c895;color:var(--ink);border-radius:0;box-shadow:2px 2px 0 #a48a55;font:700 13px var(--utility)}
+.ar-app[data-theme="workshop-retro"] .ar-tabs {gap:0;padding:0;border-bottom:2px solid var(--ink)}
+.ar-app[data-theme="workshop-retro"] .ar-tabs button {border:0;border-right:1px solid var(--ink);border-radius:0;font:700 13px var(--utility);text-transform:uppercase;letter-spacing:.6px}
+.ar-app[data-theme="workshop-retro"] .ar-tabs button:last-child {border-right:0}
+.ar-app[data-theme="workshop-retro"] .ar-tabs button[aria-pressed=true] {background:var(--fill);color:var(--ink);box-shadow:inset 0 -4px 0 var(--accent)}
+.ar-app[data-theme="workshop-retro"] .ar-content {padding:1px 14px 11px}
+.ar-app[data-theme="workshop-retro"] .ar-date {background:var(--fill);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 7px;margin:0;color:var(--ink);letter-spacing:.4px}
+.ar-app[data-theme="workshop-retro"] .ar-group {margin-top:12px}
+.ar-app[data-theme="workshop-retro"] .ar-entry {border-bottom:1px solid var(--line);min-height:76px;gap:2px}
+.ar-app[data-theme="workshop-retro"] .ar-index {display:grid;place-items:center;width:28px;height:29px;font:700 12px var(--utility);border:1px solid var(--ink);color:var(--ink)}
+.ar-app[data-theme="workshop-retro"] .ar-title {font-size:18px;font-weight:700}
+.ar-app[data-theme="workshop-retro"] .ar-note {font:13px/1.3 var(--face)}
+.ar-app[data-theme="workshop-retro"] .ar-mark {font-size:17px}
+.ar-app[data-theme="workshop-retro"] .ar-footer {padding:10px 15px;border-top:2px solid var(--ink);background:var(--fill);font-size:12px}
+
+/* Modern heritage */
+.ar-app[data-theme="modern-heritage"] {--paper:#f7f3e9;--ink:#28241d;--soft:#655f52;--line:#d3c9b8;--accent:#814b34;--fill:#eae3d3;--face:Georgia,'Times New Roman',serif;--utility:system-ui,sans-serif;border-radius:10px}
+.ar-app[data-theme="modern-heritage"] .ar-header {margin:0;padding:25px 20px 15px;border:0;align-items:flex-end}
+.ar-app[data-theme="modern-heritage"] .ar-header h1 {font-size:35px;letter-spacing:-1.5px;font-weight:400}
+.ar-app[data-theme="modern-heritage"] .ar-kicker {color:var(--soft);font:12px var(--utility)}
+.ar-app[data-theme="modern-heritage"] .ar-new {background:var(--ink);border:0;border-radius:6px;font:600 13px var(--utility);padding:11px 13px}
+.ar-app[data-theme="modern-heritage"] .ar-tabs {margin:0 19px 8px;border-bottom:1px solid var(--line);padding:0;gap:18px}
+.ar-app[data-theme="modern-heritage"] .ar-tabs button {flex:0 1 auto;border:0;padding:10px 2px;border-radius:0;font:500 14px var(--utility);color:var(--soft)}
+.ar-app[data-theme="modern-heritage"] .ar-tabs button[aria-pressed=true] {background:none;color:var(--ink);border-bottom:2px solid var(--accent);font-weight:700}
+.ar-app[data-theme="modern-heritage"] .ar-content {padding:0 19px 12px}
+.ar-app[data-theme="modern-heritage"] .ar-group {margin-top:10px}
+.ar-app[data-theme="modern-heritage"] .ar-date {color:var(--soft);font:600 11px var(--utility);letter-spacing:1.1px}
+.ar-app[data-theme="modern-heritage"] .ar-entry {min-height:78px}
+.ar-app[data-theme="modern-heritage"] .ar-title {font-size:21px;font-weight:400}
+.ar-app[data-theme="modern-heritage"] .ar-note {font:13px/1.45 var(--utility)}
+.ar-app[data-theme="modern-heritage"] .ar-star {font-size:21px}
+.ar-app[data-theme="modern-heritage"] .ar-footer {font:12px var(--utility);padding:10px 19px 13px}
+
+/* Common form/dialog example */
+.ar-app dialog {width:calc(100% - 34px);max-width:340px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);font:inherit;padding:20px;margin:auto}
+.ar-app dialog::backdrop {background:#211d1855}
+.ar-app dialog h2 {font:700 24px var(--face);margin:0 0 14px}
+.ar-app dialog label {display:block;font:14px var(--utility);margin:12px 0 4px}
+.ar-app dialog input[type=text] {padding:9px;background:var(--paper);border:1px solid var(--soft);width:100%}
+.ar-app .ar-dialog-actions {display:flex;justify-content:flex-end;gap:12px;margin-top:16px;align-items:center}
+.ar-app .ar-dialog-actions button {min-height:44px;padding:8px}
+.ar-app .ar-dialog-actions .ar-save {background:var(--ink);color:var(--paper);padding:8px 15px}
+@media(max-width:350px) {
+  .ar-app .ar-header h1 {font-size:28px}
+  .ar-app[data-theme="print-refined"] .ar-header h1 {font-size:36px}
+  .ar-app .ar-entry {gap:4px}
+  .ar-app .ar-title {font-size:18px}
+}

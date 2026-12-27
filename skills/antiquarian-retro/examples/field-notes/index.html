@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antiquarian Retro — Field Notes</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+body {margin:0;background:#e4e0d7;color:#302c23;font:15px system-ui,sans-serif;padding:16px 8px}
+.preview {max-width:390px;margin:auto}
+.preview>label {display:block;margin-bottom:12px;font-weight:600}
+.preview select {display:block;width:100%;padding:10px;margin-top:5px;font:inherit;background:#f9f7f2;color:inherit;border:1px solid #817965}
+.preview .ar-app {min-height:628px}
+</style>
+</head>
+<body>
+<main class="preview">
+<label>Theme
+<select id="theme">
+<option value="original-language">Original language</option>
+<option value="print-refined">Print refined</option>
+<option value="workshop-retro">Workshop retro</option>
+<option value="modern-heritage">Modern heritage</option>
+</select>
+</label>
+<article class="ar-app" data-theme="original-language" aria-label="Field Notes">
+<header class="ar-header"><div><span class="ar-kicker">My notebook</span><h1>Field Notes</h1></div><button class="ar-new" type="button" data-action="new">+ Entry</button></header>
+<nav class="ar-tabs" aria-label="Entry filters"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="starred" aria-pressed="false">Saved</button><button type="button" data-filter="done" aria-pressed="false">Done</button></nav>
+<div class="ar-content"><div class="ar-list" aria-live="polite">
+<section class="ar-group"><div class="ar-date">Today, Dec 27</div>
+<div class="ar-entry"><button type="button" class="ar-open"><span class="ar-index">01</span><span class="ar-text"><span class="ar-title">Workshop inventory</span><span class="ar-note">Check spare parts and tools</span></span><span class="ar-mark">›</span></button><button class="ar-star" type="button" aria-label="Save workshop inventory">★</button></div>
+<div class="ar-entry"><button type="button" class="ar-open"><span class="ar-index">02</span><span class="ar-text"><span class="ar-title">Garden observations</span><span class="ar-note">Winter beds and seed plans</span></span><span class="ar-mark">›</span></button><button class="ar-star" type="button" aria-label="Save garden observations">☆</button></div></section>
+<section class="ar-group"><div class="ar-date">Dec 24</div>
+<div class="ar-entry"><button type="button" class="ar-open"><span class="ar-index">03</span><span class="ar-text"><span class="ar-title">December records</span><span class="ar-note">Monthly review completed</span></span><span class="ar-mark">✓</span></button><button class="ar-star" type="button" aria-label="Save December records">★</button></div>
+<div class="ar-entry"><button type="button" class="ar-open"><span class="ar-index">04</span><span class="ar-text"><span class="ar-title">Reading notes</span><span class="ar-note">Highlights and references</span></span><span class="ar-mark">✓</span></button><button class="ar-star" type="button" aria-label="Save reading notes">☆</button></div></section>
+</div></div>
+<footer class="ar-footer"><span>4 entries</span><button type="button" data-action="new">New entry +</button></footer>
+<dialog aria-labelledby="dialog-title"><form><h2 id="dialog-title">New entry</h2>
+<label>Title<input name="title" type="text" required></label>
+<label>Note<input name="note" type="text"></label>
+<label><input name="done" type="checkbox"> Done</label>
+<div class="ar-dialog-actions"><button type="button" data-action="cancel">Cancel</button><button class="ar-save" type="submit">Save</button></div>
+</form></dialog>
+</article>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>
